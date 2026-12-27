@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SystemGenerowaniaTestow/SystemGenerowaniaTestow.csproj" />
+  </Folder>
+  <Project Path="../tests/aplikacja/SystemGenerowaniaTestow.Testy/SystemGenerowaniaTestow.Testy.csproj" />
+</Solution>
