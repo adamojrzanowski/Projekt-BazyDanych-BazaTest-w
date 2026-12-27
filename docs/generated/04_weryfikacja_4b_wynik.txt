@@ -1,0 +1,23 @@
+﻿Plik: 04_weryfikacja_4b.sql | instrukcji: 3
+
+--- [1] WYNIK 1: SELECT ROUTINENAME AS procedura, ROUTINETYPE AS typ, CREATE_TIME AS utworzono FROM SYSCAT.ROUTINES W...
+PROCEDURA | TYP | UTWORZONO
+----------+------+----------
+SP_DODAJ_PYTANIE | P | 2026-12-27 09:58:36
+SP_ZAKONCZ_PODEJSCIE | P | 2026-12-27 09:58:36
+(2 wierszy)
+
+--- [2] WYNIK 1: SELECT TRIGNAME AS wyzwalacz, TABNAME AS tabela, TRIGTIME AS moment, TRIGEVENT AS zdarzenie FROM SYS...
+WYZWALACZ | TABELA | MOMENT | ZDARZENIE
+----------+--------+--------+----------
+TRG_ODPOWIEDZ_STUDENTA_WALIDACJA | ODPOWIEDZ_STUDENTA | B | M
+TRG_PWT_WALIDACJA | PYTANIE_W_TESCIE | B | M
+(2 wierszy)
+
+--- [3] WYNIK 1: SELECT (SELECT COUNT(*) FROM PYTANIE WHERE tresc LIKE 'DEMO-%') AS pytania_demo, (SELECT COUNT(*) FR...
+PYTANIA_DEMO | TESTY_DEMO | UZYTKOWNICY_DEMO | PODEJSCIE_12_ROZPOCZETE | PYTANIE_45_ISTNIEJE | TEST_PRJ_ISTNIEJE
+-------------+------------+------------------+-------------------------+---------------------+------------------
+0 | 0 | 0 | 1 | 1 | 1
+(1 wierszy)
+
+Zakonczono: 3 instrukcji.

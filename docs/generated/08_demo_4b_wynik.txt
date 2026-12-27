@@ -1,0 +1,64 @@
+﻿Plik: 08_demo_4b.sql | instrukcji: 8
+
+--- [1] WYNIK 1: CALL SP_DODAJ_PYTANIE( 'BD1', 'Podstawy', 'DEMO-PROC: Ktory element jest kluczem glownym?', 'JEDNOKR...
+ID_PYTANIA | KOD_PRZEDMIOTU | KATEGORIA | TYP | POZIOM_TRUDNOSCI | PUNKTACJA | LICZBA_ODPOWIEDZI | POPRAWNE_ODPOWIEDZI | LICZBA_TAGOW
+-----------+----------------+-----------+------+------------------+-----------+-------------------+---------------------+-------------
+146 | BD1 | Podstawy | JEDNOKROTNY | 2 | 2 | 4 | 1 | 2
+(1 wierszy)
+
+--- [1] WYNIK 2: CALL SP_DODAJ_PYTANIE( 'BD1', 'Podstawy', 'DEMO-PROC: Ktory element jest kluczem glownym?', 'JEDNOKR...
+KOLEJNOSC | TRESC | CZY_POPRAWNA
+----------+-------+-------------
+1 | Odpowiedz A | 1
+2 | Odpowiedz B | 0
+3 | Odpowiedz C | 0
+4 | Odpowiedz D | 0
+(4 wierszy)
+
+--- [2] WYNIK 1: CALL SP_DODAJ_PYTANIE( 'BD2', 'Zadania praktyczne', 'DEMO-PROC-OPEN: Opisz roznice miedzy INNER JOIN...
+ID_PYTANIA | KOD_PRZEDMIOTU | KATEGORIA | TYP | POZIOM_TRUDNOSCI | PUNKTACJA | LICZBA_ODPOWIEDZI | POPRAWNE_ODPOWIEDZI | LICZBA_TAGOW
+-----------+----------------+-----------+------+------------------+-----------+-------------------+---------------------+-------------
+147 | BD2 | Zadania praktyczne | OTWARTY | 3 | 4 | 0 | 0 | 1
+(1 wierszy)
+
+--- [2] WYNIK 2: CALL SP_DODAJ_PYTANIE( 'BD2', 'Zadania praktyczne', 'DEMO-PROC-OPEN: Opisz roznice miedzy INNER JOIN...
+KOLEJNOSC | TRESC | CZY_POPRAWNA
+----------+-------+-------------
+(0 wierszy)
+[3] OK (1 wierszy): INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, punkty_uzys...
+[4] OK (1 wierszy): INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, punkty_uzys...
+
+--- [5] WYNIK 1: SELECT o.id_odp_studenta, o.id_pytania, o.id_odpowiedzi, o.czy_zaznaczona, o.punkty_uzyskane, o.czas...
+ID_ODP_STUDENTA | ID_PYTANIA | ID_ODPOWIEDZI | CZY_ZAZNACZONA | PUNKTY_UZYSKANE | CZAS_ODPOWIEDZI_S | TYP
+----------------+------------+---------------+----------------+-----------------+-------------------+-----
+56 | 1 | 4 | 1 | 0 | 81 | JEDNOKROTNY
+57 | 2 | 8 | 1 | 0 | 36 | WIELOKROTNY
+262 | 3 | NULL | 0 | 2 | 120 | OTWARTY
+261 | 4 | 9 | 1 | 1 | 40 | JEDNOKROTNY
+(4 wierszy)
+[6] OK (1 wierszy): UPDATE PYTANIE_W_TESCIE SET czas_na_pytanie_s = 333 WHERE id_testu = 15 AND id_pytania = 43
+
+--- [7] WYNIK 1: SELECT w.id_testu, t.kod, t.czy_opublikowany, w.id_pytania, w.kolejnosc, w.czas_na_pytanie_s FROM PY...
+ID_TESTU | KOD | CZY_OPUBLIKOWANY | ID_PYTANIA | KOLEJNOSC | CZAS_NA_PYTANIE_S
+---------+------+------------------+------------+-----------+------------------
+15 | PRJ-KOL | 0 | 43 | 1 | 333
+(1 wierszy)
+
+--- [8] WYNIK 1: CALL SP_ZAKONCZ_PODEJSCIE(12)
+ID_PODEJSCIA | STUDENT | TEST | STATUS | LICZBA_ODPOWIEDZI | SUMA_PUNKTOW | MAKS_PUNKTOW | WYNIK_PROCENT
+-------------+---------+------+--------+-------------------+--------------+--------------+--------------
+12 | student13 | BD1-KOL1 | ZAKONCZONE | 4 | 3 | 11 | 27.27
+(1 wierszy)
+
+--- [8] WYNIK 2: CALL SP_ZAKONCZ_PODEJSCIE(12)
+KOLEJNOSC | TYP | FRAGMENT_PYTANIA | PUNKTY_MAX | PUNKTY_UZYSKANE | CZAS_ODPOWIEDZI_S
+----------+------+------------------+------------+-----------------+------------------
+1 | JEDNOKROTNY | Kt├│ry klucz jednoznacznie identyfikuje ka┼╝dy wiersz tabeli | 1 | 0 | 81
+2 | WIELOKROTNY | Kt├│re instrukcje nale┼╝─à do j─Özyka DML?                   | 2 | 0 | 36
+3 | OTWARTY | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy kluczem g┼é├│wnym a kluczem obc | 3 | 2 | 120
+4 | JEDNOKROTNY | Kt├│ra klauzula s┼éu┼╝y do grupowania wierszy w zapytaniu SQ | 1 | 1 | 40
+5 | OTWARTY | Podaj przyk┼éad podzapytania skorelowanego i wyja┼ønij, dlac | 4 | 0 | NULL
+(5 wierszy)
+Transakcja: ROLLBACK.
+
+Zakonczono: 8 instrukcji.
