@@ -203,8 +203,8 @@ Każdy raport ma co najmniej 2 kryteria ustawiane w aplikacji:
    system. Po restarcie usługa `DB2-0` działa, a `CREATE DATABASE`, `CONNECT` i `SELECT` działają.
 2. Ustawiono `DB2CODEPAGE=1252` (globalnie i dla instancji `DB2`).
 3. Testowa baza `OC_PING` została utworzona, sprawdzona i usunięta. Nie istnieje jeszcze
-   docelowa baza projektu — zostanie utworzona w etapie 2 jako `BANK_TESTOW`.
-4. Połączenie TCP/IP: host `127.0.0.1`, port `25000`, baza `BANK_TESTOW`, użytkownik `admin`.
+   docelowa baza projektu — zostanie utworzona w etapie 2 jako `BANKTEST`.
+4. Połączenie TCP/IP: host `127.0.0.1`, port `25000`, baza `BANKTEST`, użytkownik `admin`.
    Poświadczenia nie są commitowane do repozytorium.
 5. `db2cmd.exe` jest zawodne przy ścieżce instalacji ze spacją (`E:\IBM DB2`). Skrypty DB2
    uruchamiamy przez `db2.exe` (CLP) lub przez runner .NET korzystający z `Net.IBM.Data.Db2`.
@@ -225,7 +225,7 @@ Każdy raport ma co najmniej 2 kryteria ustawiane w aplikacji:
 |---|---|---|---|
 | 0 | ukończony (`start`) | 4a96f81 | 2026-12-27 |
 | 1 | ukończony (`etap-1`) | — | 2026-12-27 |
-| 2 | oczekuje | — | — |
+| 2 | ukończony (`etap-2`) | — | 2026-12-27 |
 | 3 | oczekuje | — | — |
 | 4a | oczekuje | — | — |
 | 4b | oczekuje | — | — |

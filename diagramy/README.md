@@ -8,7 +8,8 @@ Folder zawiera trzy edytowalne diagramy w formacie **draw.io** (otwierane w VS C
 | `01_model_er_chen.drawio` | model ER w notacji Chena |
 | `02_model_er_barker.drawio` | model ER w notacji Barkera |
 | `03_model_er_uml.drawio` | diagram klas UML (odpowiednik modelu ER) |
-| `podglad_chen.png`, `podglad_barker.png`, `podglad_uml.png` | podglądowe zrzuty (opcjonalne) |
+| `04_model_relacyjny.drawio` | model relacyjny (14 tabel, klucze i relacje) — etap 2 |
+| `podglad_chen.png`, `podglad_barker.png`, `podglad_uml.png`, `podglad_relacyjny.png` | podglądowe zrzuty (opcjonalne) |
 
 Aby otworzyć diagram: w VS Code kliknij dwukrotnie plik `.drawio` (rozszerzenie draw.io otworzy go
 w edytorze graficznym). Pliki są w pełni edytowalne — można przesuwać encje, dodawać atrybuty i związki.
