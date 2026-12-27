@@ -226,7 +226,7 @@ Każdy raport ma co najmniej 2 kryteria ustawiane w aplikacji:
 | 0 | ukończony (`start`) | 4a96f81 | 2026-12-27 |
 | 1 | ukończony (`etap-1`) | — | 2026-12-27 |
 | 2 | ukończony (`etap-2`) | — | 2026-12-27 |
-| 3 | oczekuje | — | — |
+| 3 | ukończony (`etap-3`) | — | 2026-12-27 |
 | 4a | oczekuje | — | — |
 | 4b | oczekuje | — | — |
 | 5a | oczekuje | — | — |

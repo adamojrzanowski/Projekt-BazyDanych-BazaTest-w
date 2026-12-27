@@ -1,0 +1,47 @@
+-- Weryfikacja danych testowych (etap 3): liczba wierszy w kazdej tabeli
+SELECT 'UZYTKOWNIK' AS tabela, COUNT(*) AS liczba_wierszy FROM UZYTKOWNIK
+UNION ALL SELECT 'NAUCZYCIEL', COUNT(*) FROM NAUCZYCIEL
+UNION ALL SELECT 'STUDENT', COUNT(*) FROM STUDENT
+UNION ALL SELECT 'GRUPA', COUNT(*) FROM GRUPA
+UNION ALL SELECT 'PRZEDMIOT', COUNT(*) FROM PRZEDMIOT
+UNION ALL SELECT 'KATEGORIA', COUNT(*) FROM KATEGORIA
+UNION ALL SELECT 'PYTANIE', COUNT(*) FROM PYTANIE
+UNION ALL SELECT 'ODPOWIEDZ', COUNT(*) FROM ODPOWIEDZ
+UNION ALL SELECT 'TAG', COUNT(*) FROM TAG
+UNION ALL SELECT 'PYTANIE_TAG', COUNT(*) FROM PYTANIE_TAG
+UNION ALL SELECT 'TEST', COUNT(*) FROM TEST
+UNION ALL SELECT 'PYTANIE_W_TESCIE', COUNT(*) FROM PYTANIE_W_TESCIE
+UNION ALL SELECT 'PODEJSCIE', COUNT(*) FROM PODEJSCIE
+UNION ALL SELECT 'ODPOWIEDZ_STUDENTA', COUNT(*) FROM ODPOWIEDZ_STUDENTA
+ORDER BY tabela;
+
+-- Kontrola regul biznesowych (kazdy wynik powinien byc 0)
+SELECT 'pytania_zamkniete_bez_odpowiedzi' AS kontrola, COUNT(*) AS liczba
+FROM PYTANIE p
+WHERE p.typ IN ('JEDNOKROTNY', 'WIELOKROTNY')
+  AND NOT EXISTS (SELECT 1 FROM ODPOWIEDZ o WHERE o.id_pytania = p.id_pytania)
+UNION ALL
+SELECT 'pytania_otwarte_z_odpowiedziami', COUNT(*)
+FROM PYTANIE p
+WHERE p.typ = 'OTWARTY'
+  AND EXISTS (SELECT 1 FROM ODPOWIEDZ o WHERE o.id_pytania = p.id_pytania)
+UNION ALL
+SELECT 'testy_bez_pytan', COUNT(*)
+FROM TEST t
+WHERE NOT EXISTS (SELECT 1 FROM PYTANIE_W_TESCIE w WHERE w.id_testu = t.id_testu)
+UNION ALL
+SELECT 'grupy_bez_studentow', COUNT(*)
+FROM GRUPA g
+WHERE NOT EXISTS (SELECT 1 FROM STUDENT s WHERE s.id_grupy = g.id_grupy)
+UNION ALL
+SELECT 'niepublikowane_testy_z_podejsciami', COUNT(*)
+FROM PODEJSCIE p JOIN TEST t ON t.id_testu = p.id_testu
+WHERE t.czy_opublikowany = 0
+UNION ALL
+SELECT 'wyniki_niezgodne_z_odpowiedziami', COUNT(*)
+FROM PODEJSCIE p
+WHERE p.status = 'ZAKONCZONE'
+  AND ABS(p.wynik_procent - CAST(
+        CAST((SELECT COALESCE(SUM(o.punkty_uzyskane), 0) FROM ODPOWIEDZ_STUDENTA o WHERE o.id_podejscia = p.id_podejscia) AS DECFLOAT) * 100
+        / CAST((SELECT SUM(w.punkty) FROM PYTANIE_W_TESCIE w WHERE w.id_testu = p.id_testu) AS DECFLOAT)
+        AS DECIMAL(7,2))) > 0.01;
