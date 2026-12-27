@@ -11,7 +11,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="FastReport.OpenSource" Version="2027.1.0" />
+    <PackageReference Include="FastReport.OpenSource.Export.PdfSimple" Version="2027.1.0" />
     <PackageReference Include="Net.IBM.Data.Db2" Version="10.0.0.400" />
+    <PackageReference Include="OxyPlot.WindowsForms" Version="2.2.1" />
   </ItemGroup>
 
   <ItemGroup>

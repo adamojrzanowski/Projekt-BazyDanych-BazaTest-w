@@ -68,11 +68,34 @@ aplikacja\src\SystemGenerowaniaTestow\bin\Release\net10.0-windows\SystemGenerowa
 
 Wszystkie operacje modyfikujące korzystają z transakcji (`BeginTransaction` / `Commit` / `Rollback`).
 
-### 4. Tabele wykorzystywane w aplikacji
+### 4. Raporty (FastReport Open Source + OxyPlot)
+
+Zakładka **Raporty** pozwala wybrać jeden z czterech raportów, ustawić dwa kryteria,
+wygenerować PDF i otworzyć go w systemowej przeglądarce:
+
+| Raport | Kryteria | Charakterystyka |
+|---|---|---|
+| Katalog pytań | przedmiot, typ pytania | raport tabelaryczny |
+| Pytania według kategorii | przedmiot, minimalny poziom trudności | raport z grupowaniem po kategoriach |
+| Wyniki według grup | test, grupa (wszystkie lub konkretna) | wykres słupkowy OxyPlot + tabela statystyk |
+| Karta testu | test, typ pytań | raport w formie formularza |
+
+Wykres jest generowany przez OxyPlot do PNG i osadzany w raporcie FastReport jako obiekt
+graficzny. Eksport PDF realizuje `FastReport.OpenSource.Export.PdfSimple`.
+
+Przykładowe raporty (po dwa warianty kryteriów dla każdego z czterech raportów) znajdują się
+w katalogu `raporty/przyklady/` i można je wygenerować ponownie:
+
+```powershell
+dotnet run --project tools/GeneratorRaportow/GeneratorRaportow.csproj -c Release
+```
+
+### 5. Tabele wykorzystywane w aplikacji
 
 `UZYTKOWNIK`, `NAUCZYCIEL`, `PRZEDMIOT`, `KATEGORIA`, `PYTANIE`, `ODPOWIEDZ`, `TAG`,
 `PYTANIE_TAG`, `TEST`, `PYTANIE_W_TESCIE` — łącznie 10 tabel (wymagane minimum: 6).
-Raporty (etap 5b) korzystają dodatkowo z `STUDENT`, `GRUPA`, `PODEJSCIE`, `ODPOWIEDZ_STUDENTA`.
+Raporty korzystają dodatkowo z `STUDENT`, `GRUPA`, `PODEJSCIE`, `ODPOWIEDZ_STUDENTA`
+(czyli łącznie wszystkich 14 tabel).
 
 ## Testy repozytoriów
 

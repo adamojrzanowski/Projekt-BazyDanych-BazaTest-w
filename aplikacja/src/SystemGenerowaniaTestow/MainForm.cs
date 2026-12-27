@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 
 namespace SystemGenerowaniaTestow;
@@ -6,6 +7,8 @@ public sealed class MainForm : Form
 {
     private readonly PytaniaRepository _pytaniaRepo;
     private readonly TestyRepository _testyRepo;
+    private readonly RaportyRepository _raportyRepo;
+    private readonly RaportService _raportService;
 
     private readonly TabControl _tabs = new();
     private readonly StatusStrip _statusStrip = new();
@@ -41,12 +44,33 @@ public sealed class MainForm : Form
     private SplitContainer? _splitPytania;
     private SplitContainer? _splitTesty;
 
+    // Raporty
+    private readonly ComboBox _cbRaport = new();
+    private readonly Label _lblRaportOpis = new();
+    private readonly Panel _pnlKrytKatalog = new();
+    private readonly Panel _pnlKrytKategorie = new();
+    private readonly Panel _pnlKrytWyniki = new();
+    private readonly Panel _pnlKrytKarta = new();
+    private readonly ComboBox _cbRapPrzedmiotKatalog = new();
+    private readonly ComboBox _cbRapTypKatalog = new();
+    private readonly ComboBox _cbRapPrzedmiotKategorie = new();
+    private readonly NumericUpDown _nudRapPoziom = new();
+    private readonly ComboBox _cbRapTestWyniki = new();
+    private readonly ComboBox _cbRapGrupa = new();
+    private readonly ComboBox _cbRapTestKarta = new();
+    private readonly ComboBox _cbRapTypKarta = new();
+    private readonly Label _lblRaportStatus = new();
+    private readonly Button _btnOtworzOstatniRaport = new();
+    private string? _ostatniRaport;
+
     public MainForm()
     {
         var config = AppConfig.Load();
         var db = new Db(config.ConnectionString);
         _pytaniaRepo = new PytaniaRepository(db);
         _testyRepo = new TestyRepository(db);
+        _raportyRepo = new RaportyRepository(db);
+        _raportService = new RaportService(_raportyRepo);
 
         Text = "System generowania testów — bank pytań (IBM DB2)";
         ClientSize = new Size(1400, 880);
@@ -164,6 +188,7 @@ public sealed class MainForm : Form
         _tabs.Font = new Font("Segoe UI", 9.5F);
         _tabs.TabPages.Add(BuildPytaniaTab());
         _tabs.TabPages.Add(BuildTestyTab());
+        _tabs.TabPages.Add(BuildRaportyTab());
 
         _statusStrip.Items.Add(_statusLabel);
         _statusLabel.Text = "Baza: BANKTEST (IBM DB2) — gotowe";
@@ -475,6 +500,7 @@ public sealed class MainForm : Form
         {
             LoadPytaniaLookups();
             LoadTestyLookups();
+            LoadRaportyLookups();
             LoadPytania();
             LoadTesty();
             _statusLabel.Text = "Połączono z IBM DB2 (BANKTEST) — dane gotowe";
@@ -921,6 +947,410 @@ public sealed class MainForm : Form
         catch (Exception ex)
         {
             ShowError("Nie można zmienić statusu publikacji", ex);
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // RAPORTY (FastReport Open Source + OxyPlot)
+    // ---------------------------------------------------------------------
+    private TabPage BuildRaportyTab()
+    {
+        var page = new TabPage("Raporty") { BackColor = Color.FromArgb(248, 250, 252), Padding = new Padding(12) };
+        var panel = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, AutoScroll = true };
+
+        var lblTytul = new Label
+        {
+            Text = "Raporty FastReport Open Source",
+            Location = new Point(24, 18),
+            AutoSize = true,
+            Font = new Font("Segoe UI", 15F, FontStyle.Bold),
+            ForeColor = Color.FromArgb(30, 58, 95)
+        };
+        var lblWstep = new Label
+        {
+            Text = "Wybierz raport, ustaw dwa kryteria i wygeneruj plik PDF. Raport z wykresem używa OxyPlot (PNG osadzany w raporcie FastReport).",
+            Location = new Point(24, 50),
+            AutoSize = true,
+            ForeColor = Color.FromArgb(71, 85, 105)
+        };
+
+        var lblRaport = new Label { Text = "Raport:", Location = new Point(24, 92), AutoSize = true };
+        _cbRaport.Location = new Point(110, 88);
+        _cbRaport.Size = new Size(430, 28);
+        _cbRaport.DropDownStyle = ComboBoxStyle.DropDownList;
+        _cbRaport.Items.AddRange(new object[]
+        {
+            new ComboItem { Value = RodzajRaportu.KatalogPytan, Text = "1. Katalog pytań (tabela)" },
+            new ComboItem { Value = RodzajRaportu.PytaniaWKategoriach, Text = "2. Pytania według kategorii (grupowanie)" },
+            new ComboItem { Value = RodzajRaportu.WynikiWedlugGrup, Text = "3. Wyniki według grup (wykres + tabela)" },
+            new ComboItem { Value = RodzajRaportu.KartaTestu, Text = "4. Karta testu (formularz)" }
+        });
+        _cbRaport.SelectedIndexChanged += (_, _) => SwitchRaport();
+
+        _lblRaportOpis.Location = new Point(24, 126);
+        _lblRaportOpis.Size = new Size(1260, 24);
+        _lblRaportOpis.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        _lblRaportOpis.ForeColor = Color.FromArgb(30, 58, 95);
+        _lblRaportOpis.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+
+        var grpKryteria = new GroupBox
+        {
+            Text = "Kryteria raportu (ustawiane z poziomu aplikacji)",
+            Location = new Point(24, 158),
+            Size = new Size(960, 180),
+            Anchor = AnchorStyles.Top | AnchorStyles.Left
+        };
+
+        _pnlKrytKatalog.Location = new Point(16, 28);
+        _pnlKrytKatalog.Size = new Size(920, 130);
+        _pnlKrytKatalog.Controls.AddRange(new Control[]
+        {
+            new Label { Text = "Przedmiot:", Location = new Point(0, 14), AutoSize = true },
+            LayoutCombo(_cbRapPrzedmiotKatalog, new Point(120, 9), 340),
+            new Label { Text = "Typ pytań:", Location = new Point(490, 14), AutoSize = true },
+            LayoutCombo(_cbRapTypKatalog, new Point(610, 9), 230),
+            new Label { Location = new Point(0, 56), Size = new Size(900, 40), ForeColor = Color.DimGray,
+                Text = "Kryterium 1: przedmiot. Kryterium 2: typ pytania (wszystkie / jednokrotny / wielokrotny / otwarty).\nRaport tabelaryczny: kategoria, przedmiot, treść, typ, poziom, punktacja, liczba odpowiedzi i tagi." }
+        });
+
+        _pnlKrytKategorie.Location = new Point(16, 28);
+        _pnlKrytKategorie.Size = new Size(920, 130);
+        _nudRapPoziom.Location = new Point(660, 9);
+        _nudRapPoziom.Size = new Size(70, 27);
+        _nudRapPoziom.Minimum = 1;
+        _nudRapPoziom.Maximum = 5;
+        _nudRapPoziom.Value = 1;
+        _pnlKrytKategorie.Controls.AddRange(new Control[]
+        {
+            new Label { Text = "Przedmiot:", Location = new Point(0, 14), AutoSize = true },
+            LayoutCombo(_cbRapPrzedmiotKategorie, new Point(120, 9), 340),
+            new Label { Text = "Minimalny poziom:", Location = new Point(490, 14), AutoSize = true },
+            _nudRapPoziom,
+            new Label { Location = new Point(0, 56), Size = new Size(900, 40), ForeColor = Color.DimGray,
+                Text = "Kryterium 1: przedmiot. Kryterium 2: minimalny poziom trudności (1–5).\nRaport z grupowaniem: pytania są dzielone na kategorie (nagłówki grup), z liczbą pytań w nagłówku raportu." }
+        });
+
+        _pnlKrytWyniki.Location = new Point(16, 28);
+        _pnlKrytWyniki.Size = new Size(920, 130);
+        _pnlKrytWyniki.Controls.AddRange(new Control[]
+        {
+            new Label { Text = "Test:", Location = new Point(0, 14), AutoSize = true },
+            LayoutCombo(_cbRapTestWyniki, new Point(55, 9), 470),
+            new Label { Text = "Grupa:", Location = new Point(545, 14), AutoSize = true },
+            LayoutCombo(_cbRapGrupa, new Point(610, 9), 290),
+            new Label { Location = new Point(0, 56), Size = new Size(900, 40), ForeColor = Color.DimGray,
+                Text = "Kryterium 1: test. Kryterium 2: grupa (wszystkie lub konkretna grupa).\nRaport z wykresem: poziomy wykres słupkowy OxyPlot (średni wynik %) oraz tabela statystyk (podejścia, średnia, min, max, zdane, zdawalność; próg 50%)." }
+        });
+
+        _pnlKrytKarta.Location = new Point(16, 28);
+        _pnlKrytKarta.Size = new Size(920, 130);
+        _pnlKrytKarta.Controls.AddRange(new Control[]
+        {
+            new Label { Text = "Test:", Location = new Point(0, 14), AutoSize = true },
+            LayoutCombo(_cbRapTestKarta, new Point(55, 9), 470),
+            new Label { Text = "Typ pytań:", Location = new Point(545, 14), AutoSize = true },
+            LayoutCombo(_cbRapTypKarta, new Point(665, 9), 225),
+            new Label { Location = new Point(0, 56), Size = new Size(900, 40), ForeColor = Color.DimGray,
+                Text = "Kryterium 1: test. Kryterium 2: typ pytań (wszystkie / jednokrotny / wielokrotny / otwarty).\nRaport w formie formularza: pola nagłówka testu, a poniżej lista pytań z wariantami odpowiedzi." }
+        });
+
+        grpKryteria.Controls.AddRange(new Control[] { _pnlKrytKatalog, _pnlKrytKategorie, _pnlKrytWyniki, _pnlKrytKarta });
+
+        var btnGeneruj = new Button
+        {
+            Text = "Generuj PDF...",
+            Location = new Point(24, 354),
+            Size = new Size(170, 40),
+            BackColor = Color.FromArgb(30, 58, 95),
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat,
+            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold)
+        };
+        btnGeneruj.Click += (_, _) => GenerateReport();
+
+        _btnOtworzOstatniRaport.Text = "Otwórz ostatni raport";
+        _btnOtworzOstatniRaport.Location = new Point(204, 354);
+        _btnOtworzOstatniRaport.Size = new Size(180, 40);
+        _btnOtworzOstatniRaport.Enabled = false;
+        _btnOtworzOstatniRaport.Click += (_, _) => OpenLastReport();
+
+        _lblRaportStatus.Location = new Point(404, 364);
+        _lblRaportStatus.Size = new Size(900, 22);
+        _lblRaportStatus.AutoEllipsis = true;
+        _lblRaportStatus.ForeColor = Color.FromArgb(71, 85, 105);
+        _lblRaportStatus.Text = "Nie wygenerowano jeszcze raportu w tej sesji.";
+
+        var grpInfo = new GroupBox
+        {
+            Text = "Informacje o raportach i integracji",
+            Location = new Point(24, 414),
+            Size = new Size(960, 230),
+            Anchor = AnchorStyles.Top | AnchorStyles.Left
+        };
+        var lblInfo = new Label
+        {
+            Location = new Point(16, 26),
+            Size = new Size(928, 190),
+            ForeColor = Color.FromArgb(51, 65, 85),
+            Text =
+                "Raport 1 — Katalog pytań: tabela pytań wybranego przedmiotu (kryteria: przedmiot, typ pytań).\r\n" +
+                "Raport 2 — Pytania według kategorii: raport z grupowaniem po kategoriach (kryteria: przedmiot, minimalny poziom trudności).\r\n" +
+                "Raport 3 — Wyniki według grup: wykres słupkowy OxyPlot + tabela statystyk (kryteria: test, grupa).\r\n" +
+                "Raport 4 — Karta testu: formularz z danymi testu i listą pytań (kryteria: test, typ pytań).\r\n\r\n" +
+                "Integracja: aplikacja pobiera dane z IBM DB2, buduje raport w FastReport Open Source, generuje wykres PNG przez OxyPlot " +
+                "i eksportuje całość do PDF (FastReport.OpenSource.Export.PdfSimple). Po wygenerowaniu raport można od razu otworzyć w systemowej przeglądarce PDF.\r\n\r\n" +
+                "Przykładowe raporty (po dwa warianty kryteriów dla każdego raportu) znajdują się w katalogu raporty/przyklady."
+        };
+        grpInfo.Controls.Add(lblInfo);
+
+        panel.Controls.AddRange(new Control[]
+        {
+            lblTytul, lblWstep, lblRaport, _cbRaport, _lblRaportOpis, grpKryteria,
+            btnGeneruj, _btnOtworzOstatniRaport, _lblRaportStatus, grpInfo
+        });
+        page.Controls.Add(panel);
+        return page;
+    }
+
+    private static ComboBox LayoutCombo(ComboBox combo, Point location, int width)
+    {
+        combo.Location = location;
+        combo.Size = new Size(width, 28);
+        combo.DropDownStyle = ComboBoxStyle.DropDownList;
+        return combo;
+    }
+
+    private void LoadRaportyLookups()
+    {
+        var przedmioty = _pytaniaRepo.GetPrzedmioty();
+
+        void FillPrzedmioty(ComboBox combo)
+        {
+            combo.Items.Clear();
+            foreach (var subject in przedmioty)
+            {
+                combo.Items.Add(new ComboItem { Value = subject.Kod, Text = $"{subject.Kod} — {subject.Nazwa}" });
+            }
+            int index = 0;
+            for (int i = 0; i < combo.Items.Count; i++)
+            {
+                if (combo.Items[i] is ComboItem item && Equals(item.Value, "BD1"))
+                {
+                    index = i;
+                    break;
+                }
+            }
+            if (combo.Items.Count > 0)
+            {
+                combo.SelectedIndex = index;
+            }
+        }
+
+        static void FillTypy(ComboBox combo)
+        {
+            combo.Items.Clear();
+            combo.Items.Add(new ComboItem { Value = null, Text = "(wszystkie)" });
+            combo.Items.Add(new ComboItem { Value = "JEDNOKROTNY", Text = "Jednokrotnego wyboru" });
+            combo.Items.Add(new ComboItem { Value = "WIELOKROTNY", Text = "Wielokrotnego wyboru" });
+            combo.Items.Add(new ComboItem { Value = "OTWARTY", Text = "Otwarte" });
+            combo.SelectedIndex = 0;
+        }
+
+        FillPrzedmioty(_cbRapPrzedmiotKatalog);
+        FillPrzedmioty(_cbRapPrzedmiotKategorie);
+        FillTypy(_cbRapTypKatalog);
+        FillTypy(_cbRapTypKarta);
+
+        var testy = _raportyRepo.GetTesty();
+        void FillTesty(ComboBox combo)
+        {
+            combo.Items.Clear();
+            foreach (var test in testy)
+            {
+                combo.Items.Add(new ComboItem { Value = test.Id, Text = test.Opis });
+            }
+            int index = 0;
+            for (int i = 0; i < combo.Items.Count; i++)
+            {
+                if (combo.Items[i] is ComboItem item && item.Text.StartsWith("SQL-01", StringComparison.Ordinal))
+                {
+                    index = i;
+                    break;
+                }
+            }
+            if (combo.Items.Count > 0)
+            {
+                combo.SelectedIndex = index;
+            }
+        }
+
+        FillTesty(_cbRapTestWyniki);
+        FillTesty(_cbRapTestKarta);
+
+        _cbRapGrupa.Items.Clear();
+        _cbRapGrupa.Items.Add(new ComboItem { Value = null, Text = "(wszystkie grupy)" });
+        foreach (var grupa in _raportyRepo.GetGrupy())
+        {
+            _cbRapGrupa.Items.Add(new ComboItem { Value = grupa.Id, Text = grupa.Opis });
+        }
+        _cbRapGrupa.SelectedIndex = 0;
+
+        if (_cbRaport.Items.Count > 0)
+        {
+            _cbRaport.SelectedIndex = 0;
+        }
+        SwitchRaport();
+    }
+
+    private RodzajRaportu SelectedReportKind()
+        => (_cbRaport.SelectedItem as ComboItem)?.Value is RodzajRaportu kind ? kind : RodzajRaportu.KatalogPytan;
+
+    private void SwitchRaport()
+    {
+        if (_cbRaport.SelectedItem is not ComboItem)
+        {
+            return;
+        }
+        var kind = SelectedReportKind();
+        _pnlKrytKatalog.Visible = kind == RodzajRaportu.KatalogPytan;
+        _pnlKrytKategorie.Visible = kind == RodzajRaportu.PytaniaWKategoriach;
+        _pnlKrytWyniki.Visible = kind == RodzajRaportu.WynikiWedlugGrup;
+        _pnlKrytKarta.Visible = kind == RodzajRaportu.KartaTestu;
+        _lblRaportOpis.Text = kind switch
+        {
+            RodzajRaportu.KatalogPytan => "Katalog pytań — tabelaryczny wykaz pytań. Kryteria: przedmiot i typ pytania.",
+            RodzajRaportu.PytaniaWKategoriach => "Pytania według kategorii — raport z grupowaniem. Kryteria: przedmiot i minimalny poziom trudności.",
+            RodzajRaportu.WynikiWedlugGrup => "Wyniki według grup — wykres OxyPlot + tabela. Kryteria: test i grupa.",
+            RodzajRaportu.KartaTestu => "Karta testu — formularz z nagłówkiem testu i listą pytań. Kryteria: test i typ pytań.",
+            _ => string.Empty
+        };
+    }
+
+    private void GenerateReport()
+    {
+        try
+        {
+            var kind = SelectedReportKind();
+            var kryteria = new KryteriaRaportu { Rodzaj = kind };
+            string baseName;
+
+            switch (kind)
+            {
+                case RodzajRaportu.KatalogPytan:
+                {
+                    var kod = SelectedString(_cbRapPrzedmiotKatalog);
+                    if (string.IsNullOrWhiteSpace(kod))
+                    {
+                        MessageBox.Show(this, "Wybierz przedmiot.", "Kryteria raportu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    var typ = SelectedString(_cbRapTypKatalog);
+                    kryteria.KodPrzedmiotu = kod;
+                    kryteria.TypPytania = typ;
+                    baseName = $"raport_katalog_{kod}_{(typ ?? "wszystkie").ToLowerInvariant()}";
+                    break;
+                }
+                case RodzajRaportu.PytaniaWKategoriach:
+                {
+                    var kod = SelectedString(_cbRapPrzedmiotKategorie);
+                    if (string.IsNullOrWhiteSpace(kod))
+                    {
+                        MessageBox.Show(this, "Wybierz przedmiot.", "Kryteria raportu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    kryteria.KodPrzedmiotu = kod;
+                    kryteria.MinimalnyPoziom = (short)_nudRapPoziom.Value;
+                    baseName = $"raport_kategorie_{kod}_poziom{(int)_nudRapPoziom.Value}";
+                    break;
+                }
+                case RodzajRaportu.WynikiWedlugGrup:
+                {
+                    if (SelectedInt(_cbRapTestWyniki) is not int idTestu)
+                    {
+                        MessageBox.Show(this, "Wybierz test.", "Kryteria raportu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    var idGrupy = SelectedInt(_cbRapGrupa);
+                    kryteria.IdTestu = idTestu;
+                    kryteria.IdGrupy = idGrupy;
+                    var testKod = ((ComboItem)_cbRapTestWyniki.SelectedItem!).Text.Split(' ')[0];
+                    var grupaKod = idGrupy.HasValue ? ((ComboItem)_cbRapGrupa.SelectedItem!).Text.Split(' ')[0] : "wszystkie_grupy";
+                    baseName = $"raport_wyniki_{testKod}_{grupaKod}";
+                    break;
+                }
+                case RodzajRaportu.KartaTestu:
+                {
+                    if (SelectedInt(_cbRapTestKarta) is not int idTestu)
+                    {
+                        MessageBox.Show(this, "Wybierz test.", "Kryteria raportu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    var typ = SelectedString(_cbRapTypKarta);
+                    kryteria.IdTestu = idTestu;
+                    kryteria.TypPytanKarta = typ;
+                    var testKod = ((ComboItem)_cbRapTestKarta.SelectedItem!).Text.Split(' ')[0];
+                    baseName = $"raport_karta_{testKod}_{(typ ?? "wszystkie").ToLowerInvariant()}";
+                    break;
+                }
+                default:
+                    return;
+            }
+
+            var katalogRaportow = Path.Combine(Environment.CurrentDirectory, "raporty");
+            using var dialog = new SaveFileDialog
+            {
+                Title = "Zapisz raport PDF",
+                Filter = "Dokument PDF (*.pdf)|*.pdf",
+                DefaultExt = "pdf",
+                AddExtension = true,
+                OverwritePrompt = true,
+                FileName = baseName + ".pdf",
+                InitialDirectory = Directory.Exists(katalogRaportow) ? katalogRaportow : Environment.CurrentDirectory
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            UseWaitCursor = true;
+            _lblRaportStatus.Text = "Generowanie raportu...";
+            Application.DoEvents();
+            _raportService.GenerujPdf(kryteria, dialog.FileName);
+            _ostatniRaport = dialog.FileName;
+            _btnOtworzOstatniRaport.Enabled = true;
+            _lblRaportStatus.Text = $"Zapisano raport: {dialog.FileName}";
+            _statusLabel.Text = "Raport PDF został wygenerowany";
+            UseWaitCursor = false;
+
+            var answer = MessageBox.Show(this,
+                $"Raport PDF został wygenerowany:\n{dialog.FileName}\n\nCzy otworzyć plik?",
+                "Raport gotowy", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+            if (answer == DialogResult.Yes)
+            {
+                OpenLastReport();
+            }
+        }
+        catch (Exception ex)
+        {
+            UseWaitCursor = false;
+            ShowError("Błąd generowania raportu", ex);
+        }
+    }
+
+    private void OpenLastReport()
+    {
+        if (string.IsNullOrWhiteSpace(_ostatniRaport) || !File.Exists(_ostatniRaport))
+        {
+            MessageBox.Show(this, "Brak wygenerowanego raportu do otwarcia.", "Informacja", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+        try
+        {
+            Process.Start(new ProcessStartInfo { FileName = _ostatniRaport, UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            ShowError("Nie można otworzyć pliku PDF", ex);
         }
     }
 
