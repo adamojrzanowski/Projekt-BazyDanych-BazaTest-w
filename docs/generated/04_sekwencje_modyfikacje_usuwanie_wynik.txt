@@ -1,0 +1,56 @@
+﻿Plik: 04_sekwencje_modyfikacje_usuwanie.sql | instrukcji: 23
+[1] OK (1 wierszy): UPDATE PYTANIE SET punktacja = 3, poziom_trudnosci = 3, tresc = tresc || ' (wersja demo)' WHERE id_p...
+[2] OK (4 wierszy): DELETE FROM ODPOWIEDZ WHERE id_pytania = 23
+[3] OK (1 wierszy): INSERT INTO ODPOWIEDZ (id_pytania, tresc, czy_poprawna, kolejnosc) VALUES (23, 'Repozytorium (popraw...
+[4] OK (1 wierszy): INSERT INTO ODPOWIEDZ (id_pytania, tresc, czy_poprawna, kolejnosc) VALUES (23, 'Jednostka pracy (Uni...
+[5] OK (1 wierszy): INSERT INTO ODPOWIEDZ (id_pytania, tresc, czy_poprawna, kolejnosc) VALUES (23, 'Klucz obcy', 0, 3)
+[6] OK (1 wierszy): INSERT INTO ODPOWIEDZ (id_pytania, tresc, czy_poprawna, kolejnosc) VALUES (23, 'Widok tabeli przesta...
+[7] OK (2 wierszy): DELETE FROM PYTANIE_TAG WHERE id_pytania = 23
+[8] OK (3 wierszy): INSERT INTO PYTANIE_TAG (id_pytania, id_tagu) SELECT 23, id_tagu FROM TAG WHERE nazwa IN ('programow...
+
+--- [9] WYNIK 1: SELECT p.id_pytania, p.punktacja, p.poziom_trudnosci, SUBSTR(p.tresc, 1, 70) AS tresc, (SELECT COUNT...
+ID_PYTANIA | PUNKTACJA | POZIOM_TRUDNOSCI | TRESC | LICZBA_ODPOWIEDZI | LICZBA_TAGOW
+-----------+-----------+------------------+-------+-------------------+-------------
+23 | 3 | 3 | Kt├│re elementy s─à typowe dla warstwy dost─Öpu do danych? (wersja dem | 4 | 3
+(1 wierszy)
+[10] OK (1 wierszy): UPDATE TEST SET czy_opublikowany = 1, czas_trwania_min = 50 WHERE kod = 'HUR-KOL'
+
+--- [11] WYNIK 1: SELECT kod, nazwa, czas_trwania_min, czy_opublikowany FROM TEST WHERE kod = 'HUR-KOL'
+KOD | NAZWA | CZAS_TRWANIA_MIN | CZY_OPUBLIKOWANY
+-----+-------+------------------+-----------------
+HUR-KOL | Kolokwium ÔÇö Hurtownie danych | 50 | 1
+(1 wierszy)
+[12] OK (1 wierszy): UPDATE PYTANIE_W_TESCIE SET kolejnosc = 99 WHERE id_testu = 1 AND id_pytania = 1
+[13] OK (1 wierszy): UPDATE PYTANIE_W_TESCIE SET kolejnosc = 1, punkty = 2 WHERE id_testu = 1 AND id_pytania = 2
+[14] OK (1 wierszy): UPDATE PYTANIE_W_TESCIE SET kolejnosc = 2, punkty = 1 WHERE id_testu = 1 AND id_pytania = 1
+
+--- [15] WYNIK 1: SELECT w.kolejnosc, w.id_pytania, w.punkty, SUBSTR(p.tresc, 1, 50) AS fragment_tresci FROM PYTANIE_W...
+KOLEJNOSC | ID_PYTANIA | PUNKTY | FRAGMENT_TRESCI
+----------+------------+--------+----------------
+1 | 2 | 2 | Kt├│re instrukcje nale┼╝─à do j─Özyka DML?        
+2 | 1 | 1 | Kt├│ry klucz jednoznacznie identyfikuje ka┼╝dy wie
+3 | 3 | 3 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy kluczem g┼é├│wnym a k
+4 | 4 | 1 | Kt├│ra klauzula s┼éu┼╝y do grupowania wierszy w za
+5 | 5 | 2 | Kt├│re zdania o z┼é─àczeniach s─à prawdziwe?      
+(5 wierszy)
+[16] OK (1 wierszy): DELETE FROM PYTANIE_W_TESCIE WHERE id_pytania = 45 AND NOT EXISTS (SELECT 1 FROM ODPOWIEDZ_STUDENTA ...
+[17] OK (0 wierszy): DELETE FROM ODPOWIEDZ WHERE id_pytania = 45 AND NOT EXISTS (SELECT 1 FROM ODPOWIEDZ_STUDENTA os WHER...
+[18] OK (0 wierszy): DELETE FROM PYTANIE_TAG WHERE id_pytania = 45 AND NOT EXISTS (SELECT 1 FROM ODPOWIEDZ_STUDENTA os WH...
+[19] OK (1 wierszy): DELETE FROM PYTANIE WHERE id_pytania = 45 AND NOT EXISTS (SELECT 1 FROM ODPOWIEDZ_STUDENTA os WHERE ...
+
+--- [20] WYNIK 1: SELECT (SELECT COUNT(*) FROM PYTANIE WHERE id_pytania = 45) AS pozostale_pytanie_45, (SELECT COUNT(*...
+POZOSTALE_PYTANIE_45 | PYTANIA_W_TESCIE_15
+---------------------+--------------------
+0 | 4
+(1 wierszy)
+[21] OK (0 wierszy): DELETE FROM TEST WHERE kod = 'SQL-01' AND NOT EXISTS (SELECT 1 FROM PODEJSCIE p WHERE p.id_testu = T...
+[22] OK (1 wierszy): DELETE FROM TEST WHERE kod = 'PRJ-KOL' AND NOT EXISTS (SELECT 1 FROM PODEJSCIE p WHERE p.id_testu = ...
+
+--- [23] WYNIK 1: SELECT (SELECT COUNT(*) FROM TEST WHERE kod = 'SQL-01') AS sql01_po_probie, (SELECT COUNT(*) FROM TE...
+SQL01_PO_PROBIE | PRJ_PO_USUNIECIU | PWT_TESTU_15_PO_KASKADZIE
+----------------+------------------+-------------------------
+1 | 0 | 0
+(1 wierszy)
+Transakcja: ROLLBACK.
+
+Zakonczono: 23 instrukcji.

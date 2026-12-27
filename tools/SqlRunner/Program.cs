@@ -7,6 +7,7 @@ string? file = null;
 string? connectionString = Environment.GetEnvironmentVariable("DB2_CONNECTION");
 bool quiet = false;
 bool ignoreErrors = false;
+string? txMode = null;
 
 for (int i = 0; i < args.Length; i++)
 {
@@ -26,6 +27,14 @@ for (int i = 0; i < args.Length; i++)
             break;
         case "--ignore-errors":
             ignoreErrors = true;
+            break;
+        case "--tx":
+            txMode = args[++i].ToLowerInvariant();
+            if (txMode != "commit" && txMode != "rollback")
+            {
+                Console.Error.WriteLine("--tx przyjmuje wartosc commit albo rollback");
+                return 2;
+            }
             break;
         default:
             Console.Error.WriteLine($"Nieznany argument: {args[i]}");
@@ -69,6 +78,8 @@ catch (Exception ex)
     return 3;
 }
 
+DB2Transaction? transaction = txMode is null ? null : connection.BeginTransaction();
+
 int number = 0;
 foreach (var statement in statements)
 {
@@ -77,6 +88,7 @@ foreach (var statement in statements)
     try
     {
         await using var command = connection.CreateCommand();
+        command.Transaction = transaction;
         command.CommandText = statement;
         command.CommandTimeout = 180;
 
@@ -109,10 +121,33 @@ foreach (var statement in statements)
         {
             Console.Error.WriteLine($"--- przyczyna: {ex.InnerException.Message}");
         }
+        if (transaction is not null)
+        {
+            transaction.Rollback();
+            transaction = null;
+        }
         if (!ignoreErrors)
         {
             return 1;
         }
+    }
+}
+
+if (transaction is not null)
+{
+    if (txMode == "commit")
+    {
+        transaction.Commit();
+    }
+    else
+    {
+        transaction.Rollback();
+    }
+    transaction.Dispose();
+    transaction = null;
+    if (!quiet)
+    {
+        Console.WriteLine($"Transakcja: {txMode!.ToUpperInvariant()}.");
     }
 }
 
