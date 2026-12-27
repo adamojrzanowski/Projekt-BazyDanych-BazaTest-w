@@ -10,6 +10,8 @@ TestResults/
 # Narzedzia i pliki lokalne
 .tools/
 .idea/
+__pycache__/
+*.pyc
 *.tmp
 *.bak
 *.log
