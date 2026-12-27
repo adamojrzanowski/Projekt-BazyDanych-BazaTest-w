@@ -1,0 +1,42 @@
+Projekt wykonany w IBNDB2. Ma to być system generowania testów - bazy pytań do kilku przedmiotów
+
+Podstawy baz danych – projekt – Informatyka Stosowana - stacjonarne
+
+Specyfikacja projektu:
+
+Celem tego projektu jest zbudowanie warstwy bazodanowej dla wybranej z listy [A] aplikacji. Etapy realizacji projektu:
+
+1) Do wskazanego z listy [A] problemu bazodanowego zaprojektuj diagram modelu ER w notacji Chen-a, Barkera oraz UML. Diagram obowiązkowo powinien zawierać następujące elementy: atrybut wielowartościowy, hierarchię encji, udział w związku opcjonalny, udział w związku obowiązkowy, związek unarny, związek z atrybutami, minimalna ilość encji: 10 (połączone związkami).
+UWAGA!: Obowiązują wersje notacji przedstawione na wykładzie
+
+2) Należy dokonać konwersji diagramu z pkt 1 do modelu relacyjnego i utworzyć schemat wynikowej bazy danych na wskazanym z listy [B] systemie bazodanowym.
+3) Wypełnić bazę danych z pkt 2 danymi tak, aby w każdej z wynikowych tabel znajdowało się min 15 wierszy, oraz aby spełniać postulat z pkt. 5
+4) Utworzyć zapytania SQL odpowiadające problemowi z listy [A]. Tam, gdzie to będzie potrzebne, zapytania powinny tworzyć sekwencje odpowiedzialne za realizację odpowiedniego zadania biznesowego (np.: wykonanie operacji dodania artefaktu do bazy często wymaga kilku komend w języku SQL). W szczególności powinny zostać pokazane:
+   a. Sekwencje zapytań odpowiedzialne za dopisywanie danych do bazy (min 5 sekwencji)
+   b. Sekwencje zapytań modyfikujących i usuwających dane z bazy (min 5 sekwencji)
+   c. Zapytania /sekwencje zapytań pobierających dane z systemu bazodanowego (min 10)
+   d. Utworzyć w bazie min 2 procedury składowane i min 2 wyzwalacze zawierające następujące konstrukcje: pętla for przeglądająca wynik zapytania (lub jej odpowiednik), if, obsługa wyjątków, zgłaszanie własnych wyjątków, zwracanie kilku wierszy/ kolumn w odpowiedzi
+
+   Sekwencje zapytań powinny zostać czytelnie pogrupowane i opisane
+
+   Zapytania powinny wykorzystywać następujące elementy składni SQL : złączenia wewnętrzne i zewnętrzne, grupowanie, sortowanie, podzapytanie skorelowane i nieskorelowane, klauzule: HAVING, IN, ANY, ALL, EXISTS, LIKE. Dane w tabelach powinny być tak dobrane, aby udowadniać prawidłowe działanie zapytań.
+
+5) Zaprojektować i zrealizować aplikację kliencką (dopuszczalne języki programowania : java, c#, c++, java script) z 2 poniższymi funkcjonalnościami:
+   a. Na bazie wybranych z projektu min 6 tabel zaprojektuj interfejs realizujący wybrany przez siebie fragment aplikacji [A]. W szczególności w interfejsie powinny być obsługiwane operacje: przeglądania i wyszukiwania z kryteriami, dodawania, usuwania danych. Interfejs zaprojektuj tak, aby ukryć przed użytkownikiem konieczność zarządzania kluczami głównymi i obcymi zarówno podczas edycji, jak i przeglądania danych. Co najmniej jeden widok aplikacji musi jednocześnie pokazywać kilka wierszy z kluczem głównym, jak i powiązane z aktualnie aktywnym kluczem głównym wiersze z kluczem obcym. W aplikacji powinny być użyte sekwencje zapytań przedstawionych w pkt 4. (min 5)
+   b. Wykorzystując dowolne narzędzie do raportowania (np. JasperReports, FastReport Open Source (.NET Core), MS Reporting Services itp.), zintegruj z aplikacją funkcjonalności służące do generowania raportów, wymagania szczegółowe:
+      1. Min 4 raporty
+      2. dla każdego z raportów min 2 kryteria ustawiane z poziomu aplikacji
+      3. min 1 raport z grupowaniem (dzielenie elementów wydruku na podkategorie – przykład obok)
+      4. min 1 raport z wykresem
+      5. min jeden raport w formie formularza
+
+6) W dokumentacji projektowej powinny zostać zawarte:
+   a. Rozszerzona przez studenta wersja specyfikacji problemu bazodanowego
+   b. trzy modele z pkt. 1 wraz z opisem wzajemnych powiązań, warunków i założeń, dla których model będzie prawidłowy
+   c. diagram wynikowego modelu relacyjnego wraz z opisem kluczowych kroków konwersji z modelu E-R na relacyjny
+   d. wydruki zawartości tabel,
+   e. dla sekwencji zapytań/ zapytań SQL – oprócz kodu SQL: opis realizowanej logiki biznesowej, przykładowe odpowiedzi na te zapytania
+   f. dla wyzwalaczy, procedur składowanych, oprócz kodu, opis działania, przykładowe wywołanie wraz z odpowiedzi, dla wyzwalaczy – opisany scenariusz + zademonstrowany dowód działania wyzwalacza
+   g. opis sposobu integracji narzędzia generującego raporty z aplikacją, kluczowe fragmenty kodów źródłowych
+   h. zrzuty ekranu z interfejsu użytkownika prezentujące zrealizowany fragment funkcjonalności aplikacji
+   i. Oprócz dokumentacji (plik pdf/docx) należy dostarczyć również kod SQL (tworzenie schematu, wypełnianie tabel danymi, zapytania, procedury, wyzwalacze), jak i kody źródłowe aplikacji. Kody spakowane wraz z dokumentacją.

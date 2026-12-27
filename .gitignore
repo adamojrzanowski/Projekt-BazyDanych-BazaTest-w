@@ -1,0 +1,32 @@
+# .NET build outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+*.trx
+
+# Narzedzia i pliki lokalne
+.tools/
+.idea/
+*.tmp
+*.bak
+*.log
+*.out
+appsettings.Local.json
+appsettings.Development.json
+secrets.json
+
+# Baza danych (pliki lokalne DB2) i wyniki tymczasowe
+.pgdata/
+.db2/
+tmp/
+temp/
+*.tmp.*
+~$*
+
+# Systemowe pliki Windows
+Thumbs.db
+desktop.ini
+.DS_Store
