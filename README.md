@@ -3,8 +3,14 @@
 Projekt zaliczeniowy z podstaw baz danych zrealizowany w **IBM DB2 12.1** (baza `BANKTEST`)
 z aplikacją desktopową **C# / .NET 10 / WinForms** oraz raportami **FastReport Open Source + OxyPlot**.
 
-- Dokumentacja: [`DOKUMENTACJA.pdf`](DOKUMENTACJA.pdf), [`DOKUMENTACJA.docx`](DOKUMENTACJA.docx),
-  [`DOKUMENTACJA.md`](DOKUMENTACJA.md)
+- **Dokumentacja dla prowadzącego:** [`DOKUMENTACJA_PROJEKTOWA.pdf`](DOKUMENTACJA_PROJEKTOWA.pdf),
+  [`DOKUMENTACJA_PROJEKTOWA.docx`](DOKUMENTACJA_PROJEKTOWA.docx),
+  [`DOKUMENTACJA_PROJEKTOWA.md`](DOKUMENTACJA_PROJEKTOWA.md) — 75 stron, strona tytułowa, spis treści,
+  pełne wydruki tabel, kod SQL, dowody działania procedur i wyzwalaczy, zrzuty ekranu i raporty.
+- **Materiały do nauki przed obroną:** [`NAUKA.pdf`](NAUKA.pdf), [`NAUKA.docx`](NAUKA.docx),
+  [`NAUKA.md`](NAUKA.md) — najważniejsze informacje, liczby, pytania prowadzącego i plan demo.
+- Pełna dokumentacja wewnętrzna z logami: [`DOKUMENTACJA.pdf`](DOKUMENTACJA.pdf),
+  [`DOKUMENTACJA.docx`](DOKUMENTACJA.docx), [`DOKUMENTACJA.md`](DOKUMENTACJA.md) — 81 stron.
 - Plan etapów i tagi Git: [`PLAN.md`](PLAN.md)
 - Repozytorium: <https://github.com/adamojrzanowski/Projekt-BazyDanych-BazaTest-w>
 
@@ -64,6 +70,7 @@ python -X utf8 tools\generuj_dokumentacje.py
 | `testy` | testy końcowe, logi, zrzuty ekranu |
 | `etap-6` | pełna dokumentacja MD/DOCX/PDF i README |
 | `v1.0.0` | końcowa paczka ZIP |
+| `v1.1.0` | dokumentacja profesjonalna dla prowadzącego, materiały NAUKA, czyste logi testów |
 
 ## Środowisko DB2 — ważna uwaga
 
@@ -82,4 +89,6 @@ wykonywane przez `tools/SqlRunner` (`Net.IBM.Data.Db2`) lub `db2.exe`.
   (`TRG_PWT_WALIDACJA`, `TRG_ODPOWIEDZ_STUDENTA_WALIDACJA`);
 - 24 testy repozytoriów aplikacji i 16 testów negatywnych SQLSTATE;
 - 4 raporty (8 przykładowych PDF): tabela, grupowanie, wykres, formularz;
-- dokumentacja PDF/DOCX (82 strony) z pełnymi wydrukami tabel, kodem SQL i logami testów.
+- dokumentacja profesjonalna PDF/DOCX (75 stron) oraz pełna dokumentacja z logami (81 stron),
+  z pełnymi wydrukami tabel, kodem SQL i dowodami działania obiektów;
+- materiały do nauki przed obroną: `NAUKA.pdf` / `NAUKA.docx` / `NAUKA.md` (10 stron).

@@ -1,4 +1,4 @@
-Plik: tmp3wwp1hm_.sql | instrukcji: 1
+Plik: tmpnja_1ua5.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM PYTANIE_TAG ORDER BY id_pytania, id_tagu
 ID_PYTANIA | ID_TAGU

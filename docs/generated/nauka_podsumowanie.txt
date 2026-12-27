@@ -1,0 +1,4 @@
+NAUKA.md: 33007 B
+NAUKA.docx: 57649 B
+NAUKA.pdf: 525365 B, stron: 10, obrazow: 0
+Brakujace frazy w PDF: brak

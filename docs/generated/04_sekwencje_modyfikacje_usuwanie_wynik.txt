@@ -1,4 +1,4 @@
-﻿Plik: 04_sekwencje_modyfikacje_usuwanie.sql | instrukcji: 23
+Plik: 04_sekwencje_modyfikacje_usuwanie.sql | instrukcji: 23
 [1] OK (1 wierszy): UPDATE PYTANIE SET punktacja = 3, poziom_trudnosci = 3, tresc = tresc || ' (wersja demo)' WHERE id_p...
 [2] OK (4 wierszy): DELETE FROM ODPOWIEDZ WHERE id_pytania = 23
 [3] OK (1 wierszy): INSERT INTO ODPOWIEDZ (id_pytania, tresc, czy_poprawna, kolejnosc) VALUES (23, 'Repozytorium (popraw...
@@ -11,14 +11,14 @@
 --- [9] WYNIK 1: SELECT p.id_pytania, p.punktacja, p.poziom_trudnosci, SUBSTR(p.tresc, 1, 70) AS tresc, (SELECT COUNT...
 ID_PYTANIA | PUNKTACJA | POZIOM_TRUDNOSCI | TRESC | LICZBA_ODPOWIEDZI | LICZBA_TAGOW
 -----------+-----------+------------------+-------+-------------------+-------------
-23 | 3 | 3 | Kt├│re elementy s─à typowe dla warstwy dost─Öpu do danych? (wersja dem | 4 | 3
+23 | 3 | 3 | Które elementy są typowe dla warstwy dostępu do danych? (wersja dem | 4 | 3
 (1 wierszy)
 [10] OK (1 wierszy): UPDATE TEST SET czy_opublikowany = 1, czas_trwania_min = 50 WHERE kod = 'HUR-KOL'
 
 --- [11] WYNIK 1: SELECT kod, nazwa, czas_trwania_min, czy_opublikowany FROM TEST WHERE kod = 'HUR-KOL'
 KOD | NAZWA | CZAS_TRWANIA_MIN | CZY_OPUBLIKOWANY
 -----+-------+------------------+-----------------
-HUR-KOL | Kolokwium ÔÇö Hurtownie danych | 50 | 1
+HUR-KOL | Kolokwium — Hurtownie danych | 50 | 1
 (1 wierszy)
 [12] OK (1 wierszy): UPDATE PYTANIE_W_TESCIE SET kolejnosc = 99 WHERE id_testu = 15 AND id_pytania = 43
 [13] OK (1 wierszy): UPDATE PYTANIE_W_TESCIE SET kolejnosc = 1, punkty = 3 WHERE id_testu = 15 AND id_pytania = 44
@@ -27,11 +27,11 @@ HUR-KOL | Kolokwium ÔÇö Hurtownie danych | 50 | 1
 --- [15] WYNIK 1: SELECT w.kolejnosc, w.id_pytania, w.punkty, SUBSTR(p.tresc, 1, 50) AS fragment_tresci FROM PYTANIE_W...
 KOLEJNOSC | ID_PYTANIA | PUNKTY | FRAGMENT_TRESCI
 ----------+------------+--------+----------------
-1 | 44 | 3 | Kt├│re elementy nale┼╝─à do tradycyjnego tr├│jk─àt
-2 | 43 | 2 | Co oznacza skr├│t MVP w zarz─àdzaniu produktem?   
-3 | 45 | 3 | Opisz r├│┼╝nic─Ö mi─Ödzy ryzykiem a problemem w pr
-4 | 25 | 1 | Kt├│ry diagram UML przedstawia przep┼éyw sterowani
-5 | 27 | 3 | Opisz r├│┼╝nic─Ö mi─Ödzy metodyk─à kaskadow─à a Sc
+1 | 44 | 3 | Które elementy należą do tradycyjnego trójkąt
+2 | 43 | 2 | Co oznacza skrót MVP w zarządzaniu produktem?   
+3 | 45 | 3 | Opisz różnicę między ryzykiem a problemem w pr
+4 | 25 | 1 | Który diagram UML przedstawia przepływ sterowani
+5 | 27 | 3 | Opisz różnicę między metodyką kaskadową a Sc
 (5 wierszy)
 [16] OK (1 wierszy): DELETE FROM PYTANIE_W_TESCIE WHERE id_pytania = 45 AND NOT EXISTS (SELECT 1 FROM ODPOWIEDZ_STUDENTA ...
 [17] OK (0 wierszy): DELETE FROM ODPOWIEDZ WHERE id_pytania = 45 AND NOT EXISTS (SELECT 1 FROM ODPOWIEDZ_STUDENTA os WHER...

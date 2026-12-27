@@ -1,4 +1,4 @@
-﻿Plik: 02_weryfikacja_danych.sql | instrukcji: 2
+Plik: 02_weryfikacja_danych.sql | instrukcji: 2
 
 --- [1] WYNIK 1: SELECT 'UZYTKOWNIK' AS tabela, COUNT(*) AS liczba_wierszy FROM UZYTKOWNIK UNION ALL SELECT 'NAUCZYCI...
 TABELA | LICZBA_WIERSZY

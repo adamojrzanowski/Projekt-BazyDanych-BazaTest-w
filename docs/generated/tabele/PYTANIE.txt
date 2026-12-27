@@ -1,4 +1,4 @@
-Plik: tmpshfojyt9.sql | instrukcji: 1
+Plik: tmpwq3sgp39.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM PYTANIE ORDER BY id_pytania
 ID_PYTANIA | KOD_PRZEDMIOTU | ID_KATEGORII | TRESC | TYP | POZIOM_TRUDNOSCI | PUNKTACJA

@@ -1,49 +1,49 @@
-﻿Plik: 05_zapytania.sql | instrukcji: 12
+Plik: 05_zapytania.sql | instrukcji: 12
 
 --- [1] WYNIK 1: SELECT p.id_pytania, p.kod_przedmiotu, pr.nazwa AS przedmiot, COALESCE(k.nazwa, '(brak kategorii)') ...
 ID_PYTANIA | KOD_PRZEDMIOTU | PRZEDMIOT | KATEGORIA | TYP | POZIOM_TRUDNOSCI | PUNKTACJA | LICZBA_ODPOWIEDZI | FRAGMENT_TRESCI
 -----------+----------------+-----------+-----------+------+------------------+-----------+-------------------+----------------
-1 | BD1 | Bazy danych I | Podstawy | JEDNOKROTNY | 1 | 1 | 4 | Kt├│ry klucz jednoznacznie identyfikuje ka┼╝dy wiersz t
-2 | BD1 | Bazy danych I | Zadania praktyczne | WIELOKROTNY | 2 | 2 | 4 | Kt├│re instrukcje nale┼╝─à do j─Özyka DML?             
-3 | BD1 | Bazy danych I | (brak kategorii) | OTWARTY | 2 | 3 | 0 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy kluczem g┼é├│wnym a klucze
-4 | BD2 | Bazy danych II | Podstawy | JEDNOKROTNY | 2 | 1 | 4 | Kt├│ra klauzula s┼éu┼╝y do grupowania wierszy w zapytan
-5 | BD2 | Bazy danych II | Zadania praktyczne | WIELOKROTNY | 3 | 2 | 4 | Kt├│re zdania o z┼é─àczeniach s─à prawdziwe?           
-6 | BD2 | Bazy danych II | (brak kategorii) | OTWARTY | 4 | 4 | 0 | Podaj przyk┼éad podzapytania skorelowanego i wyja┼ønij,
-31 | BEZ | Bezpiecze┼ästwo system├│w | Podstawy | JEDNOKROTNY | 3 | 1 | 4 | Kt├│ry mechanizm pozwala wykry─ç modyfikacj─Ö tre┼øci w
-32 | BEZ | Bezpiecze┼ästwo system├│w | Zadania praktyczne | WIELOKROTNY | 1 | 2 | 4 | Kt├│re z poni┼╝szych s─à dobrymi praktykami bezpiecze┼ä
-33 | BEZ | Bezpiecze┼ästwo system├│w | (brak kategorii) | OTWARTY | 3 | 4 | 0 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy szyfrowaniem symetrycznym 
+1 | BD1 | Bazy danych I | Podstawy | JEDNOKROTNY | 1 | 1 | 4 | Który klucz jednoznacznie identyfikuje każdy wiersz t
+2 | BD1 | Bazy danych I | Zadania praktyczne | WIELOKROTNY | 2 | 2 | 4 | Które instrukcje należą do języka DML?             
+3 | BD1 | Bazy danych I | (brak kategorii) | OTWARTY | 2 | 3 | 0 | Wyjaśnij różnicę między kluczem głównym a klucze
+4 | BD2 | Bazy danych II | Podstawy | JEDNOKROTNY | 2 | 1 | 4 | Która klauzula służy do grupowania wierszy w zapytan
+5 | BD2 | Bazy danych II | Zadania praktyczne | WIELOKROTNY | 3 | 2 | 4 | Które zdania o złączeniach są prawdziwe?           
+6 | BD2 | Bazy danych II | (brak kategorii) | OTWARTY | 4 | 4 | 0 | Podaj przykład podzapytania skorelowanego i wyjaśnij,
+31 | BEZ | Bezpieczeństwo systemów | Podstawy | JEDNOKROTNY | 3 | 1 | 4 | Który mechanizm pozwala wykryć modyfikację treści w
+32 | BEZ | Bezpieczeństwo systemów | Zadania praktyczne | WIELOKROTNY | 1 | 2 | 4 | Które z poniższych są dobrymi praktykami bezpieczeń
+33 | BEZ | Bezpieczeństwo systemów | (brak kategorii) | OTWARTY | 3 | 4 | 0 | Wyjaśnij różnicę między szyfrowaniem symetrycznym 
 (9 wierszy)
 
 --- [2] WYNIK 1: SELECT p.id_pytania, SUBSTR(p.tresc, 1, 55) AS fragment_tresci, x.liczba_tagow, x.tagi FROM PYTANIE ...
 ID_PYTANIA | FRAGMENT_TRESCI | LICZBA_TAGOW | TAGI
 -----------+-----------------+--------------+-----
-1 | Kt├│ry klucz jednoznacznie identyfikuje ka┼╝dy wiersz t | 2 | klucze, model-er
-2 | Kt├│re instrukcje nale┼╝─à do j─Özyka DML?              | 2 | db2, sql
-4 | Kt├│ra klauzula s┼éu┼╝y do grupowania wierszy w zapytan | 2 | grupowanie, sql
-5 | Kt├│re zdania o z┼é─àczeniach s─à prawdziwe?            | 2 | select, zlaczenia
-7 | Kt├│ry mechanizm umo┼╝liwia wywo┼éanie tej samej metody | 2 | oop, programowanie
-8 | Kt├│re cechy s─à charakterystyczne dla programowania ob | 2 | oop, relacje
-10 | Jaka jest z┼éo┼╝ono┼ø─ç wyszukiwania binarnego w posort | 2 | algorytmy, struktury-danych
-11 | Kt├│re struktury danych dzia┼éaj─à w kolejno┼øci LIFO?  | 2 | algorytmy, struktury-danych
-14 | Kt├│re adresy s─à adresami prywatnymi IPv4?             | 2 | bezpieczenstwo, sieci
-16 | Kt├│ry algorytm szeregowania proces├│w mo┼╝e prowadzi─ç | 2 | algorytmy, systemy-operacyjne
-19 | Ile kraw─Ödzi ma pe┼ény graf dwudzielny K(3,4)?         | 2 | matematyka, relacje
-20 | Kt├│re relacje s─à zwrotne w zbiorze liczb ca┼ékowitych | 2 | matematyka, relacje
+1 | Który klucz jednoznacznie identyfikuje każdy wiersz t | 2 | klucze, model-er
+2 | Które instrukcje należą do języka DML?              | 2 | db2, sql
+4 | Która klauzula służy do grupowania wierszy w zapytan | 2 | grupowanie, sql
+5 | Które zdania o złączeniach są prawdziwe?            | 2 | select, zlaczenia
+7 | Który mechanizm umożliwia wywołanie tej samej metody | 2 | oop, programowanie
+8 | Które cechy są charakterystyczne dla programowania ob | 2 | oop, relacje
+10 | Jaka jest złożoność wyszukiwania binarnego w posort | 2 | algorytmy, struktury-danych
+11 | Które struktury danych działają w kolejności LIFO?  | 2 | algorytmy, struktury-danych
+14 | Które adresy są adresami prywatnymi IPv4?             | 2 | bezpieczenstwo, sieci
+16 | Który algorytm szeregowania procesów może prowadzić | 2 | algorytmy, systemy-operacyjne
+19 | Ile krawędzi ma pełny graf dwudzielny K(3,4)?         | 2 | matematyka, relacje
+20 | Które relacje są zwrotne w zbiorze liczb całkowitych | 2 | matematyka, relacje
 (12 wierszy)
 
 --- [3] WYNIK 1: SELECT t.kod, t.nazwa, u.login AS autor, COUNT(w.id_pytania) AS liczba_pytan, SUM(w.punkty) AS suma_...
 KOD | NAZWA | AUTOR | LICZBA_PYTAN | SUMA_PUNKTOW | SREDNI_POZIOM
 -----+-------+-------+--------------+--------------+--------------
-ALG-KOL | Kolokwium ÔÇö Algorytmy i struktury danych | nauczyciel04 | 5 | 12 | 2.4
-BD2-KOL1 | Kolokwium 1 ÔÇö Bazy danych II | nauczyciel02 | 5 | 12 | 3.2
-HUR-KOL | Kolokwium ÔÇö Hurtownie danych | nauczyciel04 | 5 | 12 | 3
-MAT-KOL | Kolokwium ÔÇö Matematyka dyskretna | nauczyciel07 | 5 | 12 | 2.4
-BD1-KOL1 | Kolokwium 1 ÔÇö Bazy danych I | nauczyciel02 | 5 | 11 | 2.2
-BEZ-KOL | Kolokwium ÔÇö Bezpiecze┼ästwo system├│w | nauczyciel09 | 5 | 11 | 2
+ALG-KOL | Kolokwium — Algorytmy i struktury danych | nauczyciel04 | 5 | 12 | 2.4
+BD2-KOL1 | Kolokwium 1 — Bazy danych II | nauczyciel02 | 5 | 12 | 3.2
+HUR-KOL | Kolokwium — Hurtownie danych | nauczyciel04 | 5 | 12 | 3
+MAT-KOL | Kolokwium — Matematyka dyskretna | nauczyciel07 | 5 | 12 | 2.4
+BD1-KOL1 | Kolokwium 1 — Bazy danych I | nauczyciel02 | 5 | 11 | 2.2
+BEZ-KOL | Kolokwium — Bezpieczeństwo systemów | nauczyciel09 | 5 | 11 | 2
 SQL-02 | Zaawansowany SQL i podzapytania | nauczyciel01 | 5 | 11 | 2.6
-AI-KOL | Kolokwium ÔÇö Sztuczna inteligencja | nauczyciel10 | 5 | 10 | 2.2
-PRJ-KOL | Kolokwium ÔÇö Zarz─àdzanie projektami IT | nauczyciel05 | 5 | 10 | 1.8
-PROG-KOL | Kolokwium ÔÇö Programowanie obiektowe | nauczyciel03 | 5 | 10 | 1.8
+AI-KOL | Kolokwium — Sztuczna inteligencja | nauczyciel10 | 5 | 10 | 2.2
+PRJ-KOL | Kolokwium — Zarządzanie projektami IT | nauczyciel05 | 5 | 10 | 1.8
+PROG-KOL | Kolokwium — Programowanie obiektowe | nauczyciel03 | 5 | 10 | 1.8
 (10 wierszy)
 
 --- [4] WYNIK 1: SELECT s.nr_albumu, u.login, g.kod_grupy, s.rok_studiow FROM STUDENT s JOIN UZYTKOWNIK u ON u.id_uzy...
@@ -58,12 +58,12 @@ S10020 | student20 | INF-3A | 2
 --- [5] WYNIK 1: SELECT t.kod, t.nazwa, t.czy_opublikowany, u.login AS autor FROM TEST t JOIN UZYTKOWNIK u ON u.id_uz...
 KOD | NAZWA | CZY_OPUBLIKOWANY | AUTOR
 -----+-------+------------------+------
-AI-KOL | Kolokwium ÔÇö Sztuczna inteligencja | 1 | nauczyciel10
-HUR-KOL | Kolokwium ÔÇö Hurtownie danych | 0 | nauczyciel04
-MIX-01 | Test przekrojowy ÔÇö informatyka stosowana | 1 | nauczyciel06
-MIX-02 | Test przekrojowy ÔÇö programowanie i bazy | 1 | nauczyciel07
-MIX-03 | Test przekrojowy ÔÇö systemy i bezpiecze┼ästwo | 0 | nauczyciel08
-PRJ-KOL | Kolokwium ÔÇö Zarz─àdzanie projektami IT | 0 | nauczyciel05
+AI-KOL | Kolokwium — Sztuczna inteligencja | 1 | nauczyciel10
+HUR-KOL | Kolokwium — Hurtownie danych | 0 | nauczyciel04
+MIX-01 | Test przekrojowy — informatyka stosowana | 1 | nauczyciel06
+MIX-02 | Test przekrojowy — programowanie i bazy | 1 | nauczyciel07
+MIX-03 | Test przekrojowy — systemy i bezpieczeństwo | 0 | nauczyciel08
+PRJ-KOL | Kolokwium — Zarządzanie projektami IT | 0 | nauczyciel05
 (6 wierszy)
 
 --- [6] WYNIK 1: SELECT p.id_podejscia, u.login AS student, t.kod AS test, p.wynik_procent, CAST(( SELECT AVG(p2.wyni...
@@ -101,50 +101,50 @@ student05 | 1 | 100
 --- [8] WYNIK 1: SELECT p.id_pytania, p.kod_przedmiotu, p.poziom_trudnosci, SUBSTR(p.tresc, 1, 60) AS fragment_tresci...
 ID_PYTANIA | KOD_PRZEDMIOTU | POZIOM_TRUDNOSCI | FRAGMENT_TRESCI
 -----------+----------------+------------------+----------------
-6 | BD2 | 4 | Podaj przyk┼éad podzapytania skorelowanego i wyja┼ønij, dlac
-12 | ALG | 3 | Opisz dzia┼éanie sortowania szybkiego (quicksort) i podaj je
-5 | BD2 | 3 | Kt├│re zdania o z┼é─àczeniach s─à prawdziwe?                
-21 | MAT | 3 | Zdefiniuj relacj─Ö r├│wnowa┼╝no┼øci i podaj przyk┼éad takiej
-10 | ALG | 2 | Jaka jest z┼éo┼╝ono┼ø─ç wyszukiwania binarnego w posortowane
-11 | ALG | 2 | Kt├│re struktury danych dzia┼éaj─à w kolejno┼øci LIFO?      
-2 | BD1 | 2 | Kt├│re instrukcje nale┼╝─à do j─Özyka DML?                  
-3 | BD1 | 2 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy kluczem g┼é├│wnym a kluczem obc
-4 | BD2 | 2 | Kt├│ra klauzula s┼éu┼╝y do grupowania wierszy w zapytaniu SQ
-19 | MAT | 2 | Ile kraw─Ödzi ma pe┼ény graf dwudzielny K(3,4)?             
-20 | MAT | 2 | Kt├│re relacje s─à zwrotne w zbiorze liczb ca┼ékowitych?    
-8 | PROG | 2 | Kt├│re cechy s─à charakterystyczne dla programowania obiekto
+6 | BD2 | 4 | Podaj przykład podzapytania skorelowanego i wyjaśnij, dlac
+12 | ALG | 3 | Opisz działanie sortowania szybkiego (quicksort) i podaj je
+5 | BD2 | 3 | Które zdania o złączeniach są prawdziwe?                
+21 | MAT | 3 | Zdefiniuj relację równoważności i podaj przykład takiej
+10 | ALG | 2 | Jaka jest złożoność wyszukiwania binarnego w posortowane
+11 | ALG | 2 | Które struktury danych działają w kolejności LIFO?      
+2 | BD1 | 2 | Które instrukcje należą do języka DML?                  
+3 | BD1 | 2 | Wyjaśnij różnicę między kluczem głównym a kluczem obc
+4 | BD2 | 2 | Która klauzula służy do grupowania wierszy w zapytaniu SQ
+19 | MAT | 2 | Ile krawędzi ma pełny graf dwudzielny K(3,4)?             
+20 | MAT | 2 | Które relacje są zwrotne w zbiorze liczb całkowitych?    
+8 | PROG | 2 | Które cechy są charakterystyczne dla programowania obiekto
 (12 wierszy)
 
 --- [9] WYNIK 1: SELECT p.id_pytania, p.kod_przedmiotu, p.poziom_trudnosci, SUBSTR(p.tresc, 1, 60) AS fragment_tresci...
 ID_PYTANIA | KOD_PRZEDMIOTU | POZIOM_TRUDNOSCI | FRAGMENT_TRESCI
 -----------+----------------+------------------+----------------
-6 | BD2 | 4 | Podaj przyk┼éad podzapytania skorelowanego i wyja┼ønij, dlac
-18 | SO | 4 | Wyja┼ønij poj─Öcie zakleszczenia (deadlock) i podaj warunki 
-36 | AI | 4 | Wyja┼ønij poj─Öcie przeuczenia (overfittingu) i podaj jeden 
-42 | HUR | 4 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy hurtowni─à danych a baz─à opera
-5 | BD2 | 3 | Kt├│re zdania o z┼é─àczeniach s─à prawdziwe?                
-12 | ALG | 3 | Opisz dzia┼éanie sortowania szybkiego (quicksort) i podaj je
-16 | SO | 3 | Kt├│ry algorytm szeregowania proces├│w mo┼╝e prowadzi─ç do z
-21 | MAT | 3 | Zdefiniuj relacj─Ö r├│wnowa┼╝no┼øci i podaj przyk┼éad takiej
-23 | PA | 3 | Kt├│re elementy s─à typowe dla warstwy dost─Öpu do danych?  
-24 | PA | 3 | Wyja┼ønij, czym jest wstrzykiwanie zale┼╝no┼øci (dependency 
-31 | BEZ | 3 | Kt├│ry mechanizm pozwala wykry─ç modyfikacj─Ö tre┼øci wiadom
-33 | BEZ | 3 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy szyfrowaniem symetrycznym a asy
-40 | HUR | 3 | Kt├│ry schemat jest typowy dla hurtowni danych?             
+6 | BD2 | 4 | Podaj przykład podzapytania skorelowanego i wyjaśnij, dlac
+18 | SO | 4 | Wyjaśnij pojęcie zakleszczenia (deadlock) i podaj warunki 
+36 | AI | 4 | Wyjaśnij pojęcie przeuczenia (overfittingu) i podaj jeden 
+42 | HUR | 4 | Wyjaśnij różnicę między hurtownią danych a bazą opera
+5 | BD2 | 3 | Które zdania o złączeniach są prawdziwe?                
+12 | ALG | 3 | Opisz działanie sortowania szybkiego (quicksort) i podaj je
+16 | SO | 3 | Który algorytm szeregowania procesów może prowadzić do z
+21 | MAT | 3 | Zdefiniuj relację równoważności i podaj przykład takiej
+23 | PA | 3 | Które elementy są typowe dla warstwy dostępu do danych?  
+24 | PA | 3 | Wyjaśnij, czym jest wstrzykiwanie zależności (dependency 
+31 | BEZ | 3 | Który mechanizm pozwala wykryć modyfikację treści wiadom
+33 | BEZ | 3 | Wyjaśnij różnicę między szyfrowaniem symetrycznym a asy
+40 | HUR | 3 | Który schemat jest typowy dla hurtowni danych?             
 (13 wierszy)
 
 --- [10] WYNIK 1: SELECT u.login, n.tytul, COUNT(t.id_testu) AS liczba_testow, COALESCE(SUM(CASE WHEN t.czy_opublikowa...
 LOGIN | TYTUL | LICZBA_TESTOW | OPUBLIKOWANE
 ------+-------+---------------+-------------
 nauczyciel01 | mgr | 2 | 2
-nauczyciel02 | mgr in┼╝. | 2 | 2
+nauczyciel02 | mgr inż. | 2 | 2
 nauczyciel04 | dr hab. | 2 | 1
 nauczyciel06 | mgr | 2 | 2
 nauczyciel08 | dr | 2 | 1
 nauczyciel09 | dr hab. | 1 | 1
 nauczyciel10 | prof. dr hab. | 1 | 1
 nauczyciel11 | mgr | 0 | 0
-nauczyciel12 | mgr in┼╝. | 0 | 0
+nauczyciel12 | mgr inż. | 0 | 0
 nauczyciel13 | dr | 0 | 0
 nauczyciel14 | dr hab. | 0 | 0
 (11 wierszy)

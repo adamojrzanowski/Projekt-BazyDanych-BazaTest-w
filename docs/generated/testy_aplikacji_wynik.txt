@@ -1,4 +1,4 @@
-﻿Testy repozytoriow aplikacji (DB2)
+Testy repozytoriow aplikacji (DB2)
 OK: lista przedmiotow ma 15 pozycji
 OK: wyszukiwanie bez filtrow zwraca 45 pytan
 OK: filtr przedmiotu BD1 zwraca 3 pytania

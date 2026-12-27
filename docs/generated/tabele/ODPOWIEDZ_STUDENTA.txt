@@ -1,4 +1,4 @@
-Plik: tmp6thwxe3l.sql | instrukcji: 1
+Plik: tmp5ihjspgo.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM ODPOWIEDZ_STUDENTA ORDER BY id_odp_studenta
 ID_ODP_STUDENTA | ID_PODEJSCIA | ID_PYTANIA | ID_ODPOWIEDZI | CZY_ZAZNACZONA | PUNKTY_UZYSKANE | CZAS_ODPOWIEDZI_S

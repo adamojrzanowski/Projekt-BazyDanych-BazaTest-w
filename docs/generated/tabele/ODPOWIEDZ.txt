@@ -1,4 +1,4 @@
-Plik: tmpq3w1tkdn.sql | instrukcji: 1
+Plik: tmpboowou_i.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM ODPOWIEDZ ORDER BY id_odpowiedzi
 ID_ODPOWIEDZI | ID_PYTANIA | TRESC | CZY_POPRAWNA | KOLEJNOSC

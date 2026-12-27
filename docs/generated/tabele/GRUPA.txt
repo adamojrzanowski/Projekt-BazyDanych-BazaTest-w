@@ -1,4 +1,4 @@
-Plik: tmpo0dbg_fy.sql | instrukcji: 1
+Plik: tmpr0rcryd_.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM GRUPA ORDER BY id_grupy
 ID_GRUPY | KOD_GRUPY | ROK_AKADEMICKI | SEMESTR

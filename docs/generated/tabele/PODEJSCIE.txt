@@ -1,4 +1,4 @@
-Plik: tmpnuv1hmgq.sql | instrukcji: 1
+Plik: tmp83qr5arg.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM PODEJSCIE ORDER BY id_podejscia
 ID_PODEJSCIA | ID_STUDENTA | ID_TESTU | DATA_ROZPOCZECIA | DATA_ZAKONCZENIA | STATUS | WYNIK_PROCENT

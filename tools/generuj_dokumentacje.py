@@ -42,7 +42,7 @@ CODE_HEX = "F3F4F6"
 
 def read_text(rel_path: str) -> str:
     with open(os.path.join(ROOT, rel_path), "r", encoding="utf-8") as fh:
-        return fh.read().replace("\r\n", "\n")
+        return fh.read().lstrip("\ufeff").replace("\r\n", "\n")
 
 
 def fenced(text: str, lang: str) -> str:
@@ -357,7 +357,47 @@ def configure_styles(doc):
             st.paragraph_format.space_after = Pt(2)
 
 
-def build_docx(markdown: str):
+def add_toc_field(doc):
+    p = doc.add_paragraph()
+    run = p.add_run()
+    fld_begin = OxmlElement("w:fldChar")
+    fld_begin.set(qn("w:fldCharType"), "begin")
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = ' TOC \\o "1-3" \\h \\z \\u '
+    fld_sep = OxmlElement("w:fldChar")
+    fld_sep.set(qn("w:fldCharType"), "separate")
+    fld_end = OxmlElement("w:fldChar")
+    fld_end.set(qn("w:fldCharType"), "end")
+    run._r.append(fld_begin)
+    run._r.append(instr)
+    run._r.append(fld_sep)
+    placeholder = p.add_run("Spis treści zostanie zaktualizowany automatycznie podczas otwarcia dokumentu.")
+    placeholder.font.color.rgb = SLATE
+    placeholder.font.size = Pt(9)
+    p.add_run()._r.append(fld_end)
+
+
+def build_docx(
+    markdown: str,
+    docx_path: str = DOCX_PATH,
+    title_config: dict | None = None,
+    include_toc: bool = False,
+):
+    if title_config is None:
+        title_config = {
+            "main_title": "System generowania testów\n— bank pytań do kilku przedmiotów",
+            "subtitle": "Pełna dokumentacja projektowa — IBM DB2 12.1, SQL, aplikacja C# WinForms, raporty FastReport + OxyPlot",
+            "meta": [
+                "Przedmiot: Podstawy baz danych — projekt (Informatyka Stosowana, stacjonarne)",
+                "System bazodanowy: IBM DB2 12.1 (baza BANKTEST, instancja DB2)",
+                "Aplikacja: C# / .NET 10 / WinForms + FastReport Open Source + OxyPlot",
+                "Repozytorium: https://github.com/adamojrzanowski/Projekt-BazyDanych-BazaTest-w",
+                "Wersja: 1.0.0   |   Data: 2026-12-27",
+            ],
+            "footer": "Dokumentacja projektu — System generowania testów (IBM DB2)",
+        }
+
     doc = Document()
     configure_styles(doc)
 
@@ -370,37 +410,41 @@ def build_docx(markdown: str):
     section.top_margin = Cm(1.7)
     section.bottom_margin = Cm(1.6)
     section.different_first_page_header_footer = True
-    add_footer(section, "Dokumentacja projektu — System generowania testów (IBM DB2)")
+    add_footer(section, title_config.get("footer", "Dokumentacja projektu"))
 
     # Strona tytulowa
-    for _ in range(5):
+    for _ in range(4):
         doc.add_paragraph()
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("System generowania testów\n— bank pytań do kilku przedmiotów")
+    r = p.add_run(title_config["main_title"])
     r.bold = True
     r.font.size = Pt(26)
     r.font.color.rgb = NAVY
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("Pełna dokumentacja projektowa — IBM DB2 12.1, SQL, aplikacja C# WinForms, raporty FastReport + OxyPlot")
+    r = p.add_run(title_config["subtitle"])
     r.font.size = Pt(12.5)
     r.font.color.rgb = SLATE
     for _ in range(2):
         doc.add_paragraph()
-    for text in [
-        "Przedmiot: Podstawy baz danych — projekt (Informatyka Stosowana, stacjonarne)",
-        "System bazodanowy: IBM DB2 12.1 (baza BANKTEST, instancja DB2)",
-        "Aplikacja: C# / .NET 10 / WinForms + FastReport Open Source + OxyPlot",
-        "Repozytorium: https://github.com/adamojrzanowski/Projekt-BazyDanych-BazaTest-w",
-        "Wersja: 1.0.0   |   Data: 2026-12-27",
-    ]:
+    for text in title_config["meta"]:
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         r = p.add_run(text)
         r.font.size = Pt(10.5)
         r.font.color.rgb = SLATE
     doc.add_page_break()
+
+    if include_toc:
+        p_toc_title = doc.add_paragraph()
+        p_toc_title.paragraph_format.space_after = Pt(12)
+        r_toc_title = p_toc_title.add_run("Spis treści")
+        r_toc_title.bold = True
+        r_toc_title.font.size = Pt(19)
+        r_toc_title.font.color.rgb = NAVY
+        add_toc_field(doc)
+        doc.add_page_break()
 
     landscape = False
     lines = markdown.replace("\r\n", "\n").replace("\r", "\n").split("\n")
@@ -581,11 +625,11 @@ def build_docx(markdown: str):
         p = doc.add_paragraph()
         add_inline(p, text)
 
-    doc.save(DOCX_PATH)
+    doc.save(docx_path)
     return len(lines)
 
 
-def convert_docx_to_pdf():
+def convert_docx_to_pdf(docx_path: str = DOCX_PATH, pdf_path: str = PDF_PATH, update_toc: bool = False):
     import pythoncom
     import win32com.client
 
@@ -595,10 +639,17 @@ def convert_docx_to_pdf():
         word = win32com.client.DispatchEx("Word.Application")
         word.Visible = False
         word.DisplayAlerts = 0
-        doc = word.Documents.Open(os.path.abspath(DOCX_PATH), ReadOnly=False, Visible=False)
+        doc = word.Documents.Open(os.path.abspath(docx_path), ReadOnly=False, Visible=False)
+        if update_toc:
+            try:
+                doc.Fields.Update()
+                for idx in range(1, doc.TablesOfContents.Count + 1):
+                    doc.TablesOfContents(idx).Update()
+            except Exception as ex:
+                print("UWAGA: nie udalo sie zaktualizowac pol spisu tresci:", ex)
         # 17 = wdFormatPDF
         doc.ExportAsFixedFormat(
-            OutputFileName=os.path.abspath(PDF_PATH),
+            OutputFileName=os.path.abspath(pdf_path),
             ExportFormat=17,
             OpenAfterExport=False,
             OptimizeFor=0,
@@ -614,37 +665,53 @@ def convert_docx_to_pdf():
         pythoncom.CoUninitialize()
 
 
-def verify_outputs():
+def verify_outputs(
+    pdf_path: str = PDF_PATH,
+    summary_path: str = os.path.join("docs", "generated", "dokumentacja_podsumowanie.txt"),
+    md_path: str = MD_PATH,
+    docx_path: str = DOCX_PATH,
+    extra_checks: list[str] | None = None,
+    checks: list[str] | None = None,
+):
     import pymupdf
 
-    doc = pymupdf.open(PDF_PATH)
+    doc = pymupdf.open(pdf_path)
     pages = len(doc)
     text = "\n".join(page.get_text() for page in doc)
-    checks = [
-        "Rozszerzona specyfikacja problemu",
-        "Model relacyjny i konwersja",
-        "Dodatek A",
-        "Dodatek B",
-        "Dodatek C",
-        "Dodatek D",
-        "Dodatek E",
-        "Odpowiedz_studenta" if False else "ODPOWIEDZ_STUDENTA",
-        "SP_ZAKONCZ_PODEJSCIE",
-        "FastReport",
-        "Karta testu",
-    ]
+    if checks is None:
+        checks = [
+            "Rozszerzona specyfikacja problemu",
+            "Model relacyjny",
+            "Dodatek A",
+            "Dodatek B",
+            "Dodatek C",
+            "Dodatek D",
+            "Dodatek E",
+            "ODPOWIEDZ_STUDENTA",
+            "SP_ZAKONCZ_PODEJSCIE",
+            "FastReport",
+            "Karta testu",
+        ]
+    if extra_checks:
+        checks.extend(extra_checks)
     missing = [c for c in checks if c not in text]
     images = sum(len(page.get_images(full=True)) for page in doc)
     doc.close()
-    summary = (
-        f"DOKUMENTACJA.md: {os.path.getsize(MD_PATH)} B\n"
-        f"DOKUMENTACJA.docx: {os.path.getsize(DOCX_PATH)} B\n"
-        f"DOKUMENTACJA.pdf: {os.path.getsize(PDF_PATH)} B, stron: {pages}, obrazow: {images}\n"
-        f"Brakujace frazy w PDF: {missing if missing else 'brak'}\n"
-    )
-    with open(os.path.join(ROOT, "docs", "generated", "dokumentacja_podsumowanie.txt"), "w", encoding="utf-8", newline="\n") as fh:
+    summary_lines = []
+    if md_path and os.path.exists(md_path):
+        summary_lines.append(f"{os.path.basename(md_path)}: {os.path.getsize(md_path)} B")
+    if docx_path and os.path.exists(docx_path):
+        summary_lines.append(f"{os.path.basename(docx_path)}: {os.path.getsize(docx_path)} B")
+    summary_lines.append(f"{os.path.basename(pdf_path)}: {os.path.getsize(pdf_path)} B, stron: {pages}, obrazow: {images}")
+    summary_lines.append(f"Brakujace frazy w PDF: {missing if missing else 'brak'}")
+    summary = "\n".join(summary_lines) + "\n"
+    full_summary_path = summary_path if os.path.isabs(summary_path) else os.path.join(ROOT, summary_path)
+    os.makedirs(os.path.dirname(full_summary_path), exist_ok=True)
+    with open(full_summary_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(summary)
     print(summary)
+    if missing:
+        raise RuntimeError("W PDF brakuje wymaganych fraz: " + ", ".join(missing))
 
 
 def main() -> int:

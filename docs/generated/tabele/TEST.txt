@@ -1,4 +1,4 @@
-Plik: tmp4o856f2a.sql | instrukcji: 1
+Plik: tmpm47tt_ar.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM TEST ORDER BY id_testu
 ID_TESTU | ID_NAUCZYCIELA | KOD | NAZWA | CZAS_TRWANIA_MIN | CZY_OPUBLIKOWANY

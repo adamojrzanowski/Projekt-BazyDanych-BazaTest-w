@@ -1,4 +1,4 @@
-Plik: tmpeqg8s4_v.sql | instrukcji: 1
+Plik: tmprjod_igq.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM PRZEDMIOT ORDER BY kod_przedmiotu
 KOD_PRZEDMIOTU | NAZWA | SEMESTR | ECTS

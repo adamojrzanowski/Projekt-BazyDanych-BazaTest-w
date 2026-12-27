@@ -1,4 +1,4 @@
-Plik: tmprgz2s1b0.sql | instrukcji: 1
+Plik: tmpnh07ssbz.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM PYTANIE_W_TESCIE ORDER BY id_testu, kolejnosc
 ID_TESTU | ID_PYTANIA | KOLEJNOSC | PUNKTY | CZAS_NA_PYTANIE_S

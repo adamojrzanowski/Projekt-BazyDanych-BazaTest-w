@@ -1,4 +1,4 @@
-Plik: tmpl50at8fa.sql | instrukcji: 1
+Plik: tmps4l3ui4v.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM KATEGORIA ORDER BY id_kategorii
 ID_KATEGORII | KOD_PRZEDMIOTU | ID_NADKATEGORII | NAZWA | KOLEJNOSC

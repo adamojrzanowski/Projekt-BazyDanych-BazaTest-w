@@ -2342,52 +2342,52 @@ ORDER BY sredni_wynik DESC, g.kod_grupy;
 ### B.2. Przykładowe wyniki (zrzut działania SqlRunnera)
 
 ```text
-﻿Plik: 05_zapytania.sql | instrukcji: 12
+Plik: 05_zapytania.sql | instrukcji: 12
 
 --- [1] WYNIK 1: SELECT p.id_pytania, p.kod_przedmiotu, pr.nazwa AS przedmiot, COALESCE(k.nazwa, '(brak kategorii)') ...
 ID_PYTANIA | KOD_PRZEDMIOTU | PRZEDMIOT | KATEGORIA | TYP | POZIOM_TRUDNOSCI | PUNKTACJA | LICZBA_ODPOWIEDZI | FRAGMENT_TRESCI
 -----------+----------------+-----------+-----------+------+------------------+-----------+-------------------+----------------
-1 | BD1 | Bazy danych I | Podstawy | JEDNOKROTNY | 1 | 1 | 4 | Kt├│ry klucz jednoznacznie identyfikuje ka┼╝dy wiersz t
-2 | BD1 | Bazy danych I | Zadania praktyczne | WIELOKROTNY | 2 | 2 | 4 | Kt├│re instrukcje nale┼╝─à do j─Özyka DML?             
-3 | BD1 | Bazy danych I | (brak kategorii) | OTWARTY | 2 | 3 | 0 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy kluczem g┼é├│wnym a klucze
-4 | BD2 | Bazy danych II | Podstawy | JEDNOKROTNY | 2 | 1 | 4 | Kt├│ra klauzula s┼éu┼╝y do grupowania wierszy w zapytan
-5 | BD2 | Bazy danych II | Zadania praktyczne | WIELOKROTNY | 3 | 2 | 4 | Kt├│re zdania o z┼é─àczeniach s─à prawdziwe?           
-6 | BD2 | Bazy danych II | (brak kategorii) | OTWARTY | 4 | 4 | 0 | Podaj przyk┼éad podzapytania skorelowanego i wyja┼ønij,
-31 | BEZ | Bezpiecze┼ästwo system├│w | Podstawy | JEDNOKROTNY | 3 | 1 | 4 | Kt├│ry mechanizm pozwala wykry─ç modyfikacj─Ö tre┼øci w
-32 | BEZ | Bezpiecze┼ästwo system├│w | Zadania praktyczne | WIELOKROTNY | 1 | 2 | 4 | Kt├│re z poni┼╝szych s─à dobrymi praktykami bezpiecze┼ä
-33 | BEZ | Bezpiecze┼ästwo system├│w | (brak kategorii) | OTWARTY | 3 | 4 | 0 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy szyfrowaniem symetrycznym 
+1 | BD1 | Bazy danych I | Podstawy | JEDNOKROTNY | 1 | 1 | 4 | Który klucz jednoznacznie identyfikuje każdy wiersz t
+2 | BD1 | Bazy danych I | Zadania praktyczne | WIELOKROTNY | 2 | 2 | 4 | Które instrukcje należą do języka DML?             
+3 | BD1 | Bazy danych I | (brak kategorii) | OTWARTY | 2 | 3 | 0 | Wyjaśnij różnicę między kluczem głównym a klucze
+4 | BD2 | Bazy danych II | Podstawy | JEDNOKROTNY | 2 | 1 | 4 | Która klauzula służy do grupowania wierszy w zapytan
+5 | BD2 | Bazy danych II | Zadania praktyczne | WIELOKROTNY | 3 | 2 | 4 | Które zdania o złączeniach są prawdziwe?           
+6 | BD2 | Bazy danych II | (brak kategorii) | OTWARTY | 4 | 4 | 0 | Podaj przykład podzapytania skorelowanego i wyjaśnij,
+31 | BEZ | Bezpieczeństwo systemów | Podstawy | JEDNOKROTNY | 3 | 1 | 4 | Który mechanizm pozwala wykryć modyfikację treści w
+32 | BEZ | Bezpieczeństwo systemów | Zadania praktyczne | WIELOKROTNY | 1 | 2 | 4 | Które z poniższych są dobrymi praktykami bezpieczeń
+33 | BEZ | Bezpieczeństwo systemów | (brak kategorii) | OTWARTY | 3 | 4 | 0 | Wyjaśnij różnicę między szyfrowaniem symetrycznym 
 (9 wierszy)
 
 --- [2] WYNIK 1: SELECT p.id_pytania, SUBSTR(p.tresc, 1, 55) AS fragment_tresci, x.liczba_tagow, x.tagi FROM PYTANIE ...
 ID_PYTANIA | FRAGMENT_TRESCI | LICZBA_TAGOW | TAGI
 -----------+-----------------+--------------+-----
-1 | Kt├│ry klucz jednoznacznie identyfikuje ka┼╝dy wiersz t | 2 | klucze, model-er
-2 | Kt├│re instrukcje nale┼╝─à do j─Özyka DML?              | 2 | db2, sql
-4 | Kt├│ra klauzula s┼éu┼╝y do grupowania wierszy w zapytan | 2 | grupowanie, sql
-5 | Kt├│re zdania o z┼é─àczeniach s─à prawdziwe?            | 2 | select, zlaczenia
-7 | Kt├│ry mechanizm umo┼╝liwia wywo┼éanie tej samej metody | 2 | oop, programowanie
-8 | Kt├│re cechy s─à charakterystyczne dla programowania ob | 2 | oop, relacje
-10 | Jaka jest z┼éo┼╝ono┼ø─ç wyszukiwania binarnego w posort | 2 | algorytmy, struktury-danych
-11 | Kt├│re struktury danych dzia┼éaj─à w kolejno┼øci LIFO?  | 2 | algorytmy, struktury-danych
-14 | Kt├│re adresy s─à adresami prywatnymi IPv4?             | 2 | bezpieczenstwo, sieci
-16 | Kt├│ry algorytm szeregowania proces├│w mo┼╝e prowadzi─ç | 2 | algorytmy, systemy-operacyjne
-19 | Ile kraw─Ödzi ma pe┼ény graf dwudzielny K(3,4)?         | 2 | matematyka, relacje
-20 | Kt├│re relacje s─à zwrotne w zbiorze liczb ca┼ékowitych | 2 | matematyka, relacje
+1 | Który klucz jednoznacznie identyfikuje każdy wiersz t | 2 | klucze, model-er
+2 | Które instrukcje należą do języka DML?              | 2 | db2, sql
+4 | Która klauzula służy do grupowania wierszy w zapytan | 2 | grupowanie, sql
+5 | Które zdania o złączeniach są prawdziwe?            | 2 | select, zlaczenia
+7 | Który mechanizm umożliwia wywołanie tej samej metody | 2 | oop, programowanie
+8 | Które cechy są charakterystyczne dla programowania ob | 2 | oop, relacje
+10 | Jaka jest złożoność wyszukiwania binarnego w posort | 2 | algorytmy, struktury-danych
+11 | Które struktury danych działają w kolejności LIFO?  | 2 | algorytmy, struktury-danych
+14 | Które adresy są adresami prywatnymi IPv4?             | 2 | bezpieczenstwo, sieci
+16 | Który algorytm szeregowania procesów może prowadzić | 2 | algorytmy, systemy-operacyjne
+19 | Ile krawędzi ma pełny graf dwudzielny K(3,4)?         | 2 | matematyka, relacje
+20 | Które relacje są zwrotne w zbiorze liczb całkowitych | 2 | matematyka, relacje
 (12 wierszy)
 
 --- [3] WYNIK 1: SELECT t.kod, t.nazwa, u.login AS autor, COUNT(w.id_pytania) AS liczba_pytan, SUM(w.punkty) AS suma_...
 KOD | NAZWA | AUTOR | LICZBA_PYTAN | SUMA_PUNKTOW | SREDNI_POZIOM
 -----+-------+-------+--------------+--------------+--------------
-ALG-KOL | Kolokwium ÔÇö Algorytmy i struktury danych | nauczyciel04 | 5 | 12 | 2.4
-BD2-KOL1 | Kolokwium 1 ÔÇö Bazy danych II | nauczyciel02 | 5 | 12 | 3.2
-HUR-KOL | Kolokwium ÔÇö Hurtownie danych | nauczyciel04 | 5 | 12 | 3
-MAT-KOL | Kolokwium ÔÇö Matematyka dyskretna | nauczyciel07 | 5 | 12 | 2.4
-BD1-KOL1 | Kolokwium 1 ÔÇö Bazy danych I | nauczyciel02 | 5 | 11 | 2.2
-BEZ-KOL | Kolokwium ÔÇö Bezpiecze┼ästwo system├│w | nauczyciel09 | 5 | 11 | 2
+ALG-KOL | Kolokwium — Algorytmy i struktury danych | nauczyciel04 | 5 | 12 | 2.4
+BD2-KOL1 | Kolokwium 1 — Bazy danych II | nauczyciel02 | 5 | 12 | 3.2
+HUR-KOL | Kolokwium — Hurtownie danych | nauczyciel04 | 5 | 12 | 3
+MAT-KOL | Kolokwium — Matematyka dyskretna | nauczyciel07 | 5 | 12 | 2.4
+BD1-KOL1 | Kolokwium 1 — Bazy danych I | nauczyciel02 | 5 | 11 | 2.2
+BEZ-KOL | Kolokwium — Bezpieczeństwo systemów | nauczyciel09 | 5 | 11 | 2
 SQL-02 | Zaawansowany SQL i podzapytania | nauczyciel01 | 5 | 11 | 2.6
-AI-KOL | Kolokwium ÔÇö Sztuczna inteligencja | nauczyciel10 | 5 | 10 | 2.2
-PRJ-KOL | Kolokwium ÔÇö Zarz─àdzanie projektami IT | nauczyciel05 | 5 | 10 | 1.8
-PROG-KOL | Kolokwium ÔÇö Programowanie obiektowe | nauczyciel03 | 5 | 10 | 1.8
+AI-KOL | Kolokwium — Sztuczna inteligencja | nauczyciel10 | 5 | 10 | 2.2
+PRJ-KOL | Kolokwium — Zarządzanie projektami IT | nauczyciel05 | 5 | 10 | 1.8
+PROG-KOL | Kolokwium — Programowanie obiektowe | nauczyciel03 | 5 | 10 | 1.8
 (10 wierszy)
 
 --- [4] WYNIK 1: SELECT s.nr_albumu, u.login, g.kod_grupy, s.rok_studiow FROM STUDENT s JOIN UZYTKOWNIK u ON u.id_uzy...
@@ -2402,12 +2402,12 @@ S10020 | student20 | INF-3A | 2
 --- [5] WYNIK 1: SELECT t.kod, t.nazwa, t.czy_opublikowany, u.login AS autor FROM TEST t JOIN UZYTKOWNIK u ON u.id_uz...
 KOD | NAZWA | CZY_OPUBLIKOWANY | AUTOR
 -----+-------+------------------+------
-AI-KOL | Kolokwium ÔÇö Sztuczna inteligencja | 1 | nauczyciel10
-HUR-KOL | Kolokwium ÔÇö Hurtownie danych | 0 | nauczyciel04
-MIX-01 | Test przekrojowy ÔÇö informatyka stosowana | 1 | nauczyciel06
-MIX-02 | Test przekrojowy ÔÇö programowanie i bazy | 1 | nauczyciel07
-MIX-03 | Test przekrojowy ÔÇö systemy i bezpiecze┼ästwo | 0 | nauczyciel08
-PRJ-KOL | Kolokwium ÔÇö Zarz─àdzanie projektami IT | 0 | nauczyciel05
+AI-KOL | Kolokwium — Sztuczna inteligencja | 1 | nauczyciel10
+HUR-KOL | Kolokwium — Hurtownie danych | 0 | nauczyciel04
+MIX-01 | Test przekrojowy — informatyka stosowana | 1 | nauczyciel06
+MIX-02 | Test przekrojowy — programowanie i bazy | 1 | nauczyciel07
+MIX-03 | Test przekrojowy — systemy i bezpieczeństwo | 0 | nauczyciel08
+PRJ-KOL | Kolokwium — Zarządzanie projektami IT | 0 | nauczyciel05
 (6 wierszy)
 
 --- [6] WYNIK 1: SELECT p.id_podejscia, u.login AS student, t.kod AS test, p.wynik_procent, CAST(( SELECT AVG(p2.wyni...
@@ -2445,50 +2445,50 @@ student05 | 1 | 100
 --- [8] WYNIK 1: SELECT p.id_pytania, p.kod_przedmiotu, p.poziom_trudnosci, SUBSTR(p.tresc, 1, 60) AS fragment_tresci...
 ID_PYTANIA | KOD_PRZEDMIOTU | POZIOM_TRUDNOSCI | FRAGMENT_TRESCI
 -----------+----------------+------------------+----------------
-6 | BD2 | 4 | Podaj przyk┼éad podzapytania skorelowanego i wyja┼ønij, dlac
-12 | ALG | 3 | Opisz dzia┼éanie sortowania szybkiego (quicksort) i podaj je
-5 | BD2 | 3 | Kt├│re zdania o z┼é─àczeniach s─à prawdziwe?                
-21 | MAT | 3 | Zdefiniuj relacj─Ö r├│wnowa┼╝no┼øci i podaj przyk┼éad takiej
-10 | ALG | 2 | Jaka jest z┼éo┼╝ono┼ø─ç wyszukiwania binarnego w posortowane
-11 | ALG | 2 | Kt├│re struktury danych dzia┼éaj─à w kolejno┼øci LIFO?      
-2 | BD1 | 2 | Kt├│re instrukcje nale┼╝─à do j─Özyka DML?                  
-3 | BD1 | 2 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy kluczem g┼é├│wnym a kluczem obc
-4 | BD2 | 2 | Kt├│ra klauzula s┼éu┼╝y do grupowania wierszy w zapytaniu SQ
-19 | MAT | 2 | Ile kraw─Ödzi ma pe┼ény graf dwudzielny K(3,4)?             
-20 | MAT | 2 | Kt├│re relacje s─à zwrotne w zbiorze liczb ca┼ékowitych?    
-8 | PROG | 2 | Kt├│re cechy s─à charakterystyczne dla programowania obiekto
+6 | BD2 | 4 | Podaj przykład podzapytania skorelowanego i wyjaśnij, dlac
+12 | ALG | 3 | Opisz działanie sortowania szybkiego (quicksort) i podaj je
+5 | BD2 | 3 | Które zdania o złączeniach są prawdziwe?                
+21 | MAT | 3 | Zdefiniuj relację równoważności i podaj przykład takiej
+10 | ALG | 2 | Jaka jest złożoność wyszukiwania binarnego w posortowane
+11 | ALG | 2 | Które struktury danych działają w kolejności LIFO?      
+2 | BD1 | 2 | Które instrukcje należą do języka DML?                  
+3 | BD1 | 2 | Wyjaśnij różnicę między kluczem głównym a kluczem obc
+4 | BD2 | 2 | Która klauzula służy do grupowania wierszy w zapytaniu SQ
+19 | MAT | 2 | Ile krawędzi ma pełny graf dwudzielny K(3,4)?             
+20 | MAT | 2 | Które relacje są zwrotne w zbiorze liczb całkowitych?    
+8 | PROG | 2 | Które cechy są charakterystyczne dla programowania obiekto
 (12 wierszy)
 
 --- [9] WYNIK 1: SELECT p.id_pytania, p.kod_przedmiotu, p.poziom_trudnosci, SUBSTR(p.tresc, 1, 60) AS fragment_tresci...
 ID_PYTANIA | KOD_PRZEDMIOTU | POZIOM_TRUDNOSCI | FRAGMENT_TRESCI
 -----------+----------------+------------------+----------------
-6 | BD2 | 4 | Podaj przyk┼éad podzapytania skorelowanego i wyja┼ønij, dlac
-18 | SO | 4 | Wyja┼ønij poj─Öcie zakleszczenia (deadlock) i podaj warunki 
-36 | AI | 4 | Wyja┼ønij poj─Öcie przeuczenia (overfittingu) i podaj jeden 
-42 | HUR | 4 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy hurtowni─à danych a baz─à opera
-5 | BD2 | 3 | Kt├│re zdania o z┼é─àczeniach s─à prawdziwe?                
-12 | ALG | 3 | Opisz dzia┼éanie sortowania szybkiego (quicksort) i podaj je
-16 | SO | 3 | Kt├│ry algorytm szeregowania proces├│w mo┼╝e prowadzi─ç do z
-21 | MAT | 3 | Zdefiniuj relacj─Ö r├│wnowa┼╝no┼øci i podaj przyk┼éad takiej
-23 | PA | 3 | Kt├│re elementy s─à typowe dla warstwy dost─Öpu do danych?  
-24 | PA | 3 | Wyja┼ønij, czym jest wstrzykiwanie zale┼╝no┼øci (dependency 
-31 | BEZ | 3 | Kt├│ry mechanizm pozwala wykry─ç modyfikacj─Ö tre┼øci wiadom
-33 | BEZ | 3 | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy szyfrowaniem symetrycznym a asy
-40 | HUR | 3 | Kt├│ry schemat jest typowy dla hurtowni danych?             
+6 | BD2 | 4 | Podaj przykład podzapytania skorelowanego i wyjaśnij, dlac
+18 | SO | 4 | Wyjaśnij pojęcie zakleszczenia (deadlock) i podaj warunki 
+36 | AI | 4 | Wyjaśnij pojęcie przeuczenia (overfittingu) i podaj jeden 
+42 | HUR | 4 | Wyjaśnij różnicę między hurtownią danych a bazą opera
+5 | BD2 | 3 | Które zdania o złączeniach są prawdziwe?                
+12 | ALG | 3 | Opisz działanie sortowania szybkiego (quicksort) i podaj je
+16 | SO | 3 | Który algorytm szeregowania procesów może prowadzić do z
+21 | MAT | 3 | Zdefiniuj relację równoważności i podaj przykład takiej
+23 | PA | 3 | Które elementy są typowe dla warstwy dostępu do danych?  
+24 | PA | 3 | Wyjaśnij, czym jest wstrzykiwanie zależności (dependency 
+31 | BEZ | 3 | Który mechanizm pozwala wykryć modyfikację treści wiadom
+33 | BEZ | 3 | Wyjaśnij różnicę między szyfrowaniem symetrycznym a asy
+40 | HUR | 3 | Który schemat jest typowy dla hurtowni danych?             
 (13 wierszy)
 
 --- [10] WYNIK 1: SELECT u.login, n.tytul, COUNT(t.id_testu) AS liczba_testow, COALESCE(SUM(CASE WHEN t.czy_opublikowa...
 LOGIN | TYTUL | LICZBA_TESTOW | OPUBLIKOWANE
 ------+-------+---------------+-------------
 nauczyciel01 | mgr | 2 | 2
-nauczyciel02 | mgr in┼╝. | 2 | 2
+nauczyciel02 | mgr inż. | 2 | 2
 nauczyciel04 | dr hab. | 2 | 1
 nauczyciel06 | mgr | 2 | 2
 nauczyciel08 | dr | 2 | 1
 nauczyciel09 | dr hab. | 1 | 1
 nauczyciel10 | prof. dr hab. | 1 | 1
 nauczyciel11 | mgr | 0 | 0
-nauczyciel12 | mgr in┼╝. | 0 | 0
+nauczyciel12 | mgr inż. | 0 | 0
 nauczyciel13 | dr | 0 | 0
 nauczyciel14 | dr hab. | 0 | 0
 (11 wierszy)
@@ -2739,7 +2739,7 @@ GROUP BY p.id_podejscia, u.login, t.kod, p.status;
 ### C.2. Wynik demonstracji sekwencji dopisujących (transakcja wycofana)
 
 ```text
-﻿Plik: 03_sekwencje_dodawanie.sql | instrukcji: 21
+Plik: 03_sekwencje_dodawanie.sql | instrukcji: 21
 [1] OK (1 wierszy): INSERT INTO PYTANIE (kod_przedmiotu, id_kategorii, tresc, typ, poziom_trudnosci, punktacja) VALUES (...
 [2] OK (1 wierszy): INSERT INTO ODPOWIEDZ (id_pytania, tresc, czy_poprawna, kolejnosc) SELECT id_pytania, 'INNER JOIN', ...
 [3] OK (1 wierszy): INSERT INTO ODPOWIEDZ (id_pytania, tresc, czy_poprawna, kolejnosc) SELECT id_pytania, 'LEFT JOIN', 0...
@@ -2918,7 +2918,7 @@ FROM SYSIBM.SYSDUMMY1;
 ### C.4. Wynik demonstracji sekwencji modyfikujących (transakcja wycofana)
 
 ```text
-﻿Plik: 04_sekwencje_modyfikacje_usuwanie.sql | instrukcji: 23
+Plik: 04_sekwencje_modyfikacje_usuwanie.sql | instrukcji: 23
 [1] OK (1 wierszy): UPDATE PYTANIE SET punktacja = 3, poziom_trudnosci = 3, tresc = tresc || ' (wersja demo)' WHERE id_p...
 [2] OK (4 wierszy): DELETE FROM ODPOWIEDZ WHERE id_pytania = 23
 [3] OK (1 wierszy): INSERT INTO ODPOWIEDZ (id_pytania, tresc, czy_poprawna, kolejnosc) VALUES (23, 'Repozytorium (popraw...
@@ -2931,14 +2931,14 @@ FROM SYSIBM.SYSDUMMY1;
 --- [9] WYNIK 1: SELECT p.id_pytania, p.punktacja, p.poziom_trudnosci, SUBSTR(p.tresc, 1, 70) AS tresc, (SELECT COUNT...
 ID_PYTANIA | PUNKTACJA | POZIOM_TRUDNOSCI | TRESC | LICZBA_ODPOWIEDZI | LICZBA_TAGOW
 -----------+-----------+------------------+-------+-------------------+-------------
-23 | 3 | 3 | Kt├│re elementy s─à typowe dla warstwy dost─Öpu do danych? (wersja dem | 4 | 3
+23 | 3 | 3 | Które elementy są typowe dla warstwy dostępu do danych? (wersja dem | 4 | 3
 (1 wierszy)
 [10] OK (1 wierszy): UPDATE TEST SET czy_opublikowany = 1, czas_trwania_min = 50 WHERE kod = 'HUR-KOL'
 
 --- [11] WYNIK 1: SELECT kod, nazwa, czas_trwania_min, czy_opublikowany FROM TEST WHERE kod = 'HUR-KOL'
 KOD | NAZWA | CZAS_TRWANIA_MIN | CZY_OPUBLIKOWANY
 -----+-------+------------------+-----------------
-HUR-KOL | Kolokwium ÔÇö Hurtownie danych | 50 | 1
+HUR-KOL | Kolokwium — Hurtownie danych | 50 | 1
 (1 wierszy)
 [12] OK (1 wierszy): UPDATE PYTANIE_W_TESCIE SET kolejnosc = 99 WHERE id_testu = 15 AND id_pytania = 43
 [13] OK (1 wierszy): UPDATE PYTANIE_W_TESCIE SET kolejnosc = 1, punkty = 3 WHERE id_testu = 15 AND id_pytania = 44
@@ -2947,11 +2947,11 @@ HUR-KOL | Kolokwium ÔÇö Hurtownie danych | 50 | 1
 --- [15] WYNIK 1: SELECT w.kolejnosc, w.id_pytania, w.punkty, SUBSTR(p.tresc, 1, 50) AS fragment_tresci FROM PYTANIE_W...
 KOLEJNOSC | ID_PYTANIA | PUNKTY | FRAGMENT_TRESCI
 ----------+------------+--------+----------------
-1 | 44 | 3 | Kt├│re elementy nale┼╝─à do tradycyjnego tr├│jk─àt
-2 | 43 | 2 | Co oznacza skr├│t MVP w zarz─àdzaniu produktem?   
-3 | 45 | 3 | Opisz r├│┼╝nic─Ö mi─Ödzy ryzykiem a problemem w pr
-4 | 25 | 1 | Kt├│ry diagram UML przedstawia przep┼éyw sterowani
-5 | 27 | 3 | Opisz r├│┼╝nic─Ö mi─Ödzy metodyk─à kaskadow─à a Sc
+1 | 44 | 3 | Które elementy należą do tradycyjnego trójkąt
+2 | 43 | 2 | Co oznacza skrót MVP w zarządzaniu produktem?   
+3 | 45 | 3 | Opisz różnicę między ryzykiem a problemem w pr
+4 | 25 | 1 | Który diagram UML przedstawia przepływ sterowani
+5 | 27 | 3 | Opisz różnicę między metodyką kaskadową a Sc
 (5 wierszy)
 [16] OK (1 wierszy): DELETE FROM PYTANIE_W_TESCIE WHERE id_pytania = 45 AND NOT EXISTS (SELECT 1 FROM ODPOWIEDZ_STUDENTA ...
 [17] OK (0 wierszy): DELETE FROM ODPOWIEDZ WHERE id_pytania = 45 AND NOT EXISTS (SELECT 1 FROM ODPOWIEDZ_STUDENTA os WHER...
@@ -3443,7 +3443,7 @@ END@
 ### D.2. Demonstracja poprawna (wywołania procedur, poprawne operacje wyzwalaczy)
 
 ```text
-﻿Plik: 08_demo_4b.sql | instrukcji: 8
+Plik: 08_demo_4b.sql | instrukcji: 8
 
 --- [1] WYNIK 1: CALL SP_DODAJ_PYTANIE( 'BD1', 'Podstawy', 'DEMO-PROC: Ktory element jest kluczem glownym?', 'JEDNOKR...
 ID_PYTANIA | KOD_PRZEDMIOTU | KATEGORIA | TYP | POZIOM_TRUDNOSCI | PUNKTACJA | LICZBA_ODPOWIEDZI | POPRAWNE_ODPOWIEDZI | LICZBA_TAGOW
@@ -3498,11 +3498,11 @@ ID_PODEJSCIA | STUDENT | TEST | STATUS | LICZBA_ODPOWIEDZI | SUMA_PUNKTOW | MAKS
 --- [8] WYNIK 2: CALL SP_ZAKONCZ_PODEJSCIE(12)
 KOLEJNOSC | TYP | FRAGMENT_PYTANIA | PUNKTY_MAX | PUNKTY_UZYSKANE | CZAS_ODPOWIEDZI_S
 ----------+------+------------------+------------+-----------------+------------------
-1 | JEDNOKROTNY | Kt├│ry klucz jednoznacznie identyfikuje ka┼╝dy wiersz tabeli | 1 | 0 | 81
-2 | WIELOKROTNY | Kt├│re instrukcje nale┼╝─à do j─Özyka DML?                   | 2 | 0 | 36
-3 | OTWARTY | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy kluczem g┼é├│wnym a kluczem obc | 3 | 2 | 120
-4 | JEDNOKROTNY | Kt├│ra klauzula s┼éu┼╝y do grupowania wierszy w zapytaniu SQ | 1 | 1 | 40
-5 | OTWARTY | Podaj przyk┼éad podzapytania skorelowanego i wyja┼ønij, dlac | 4 | 0 | NULL
+1 | JEDNOKROTNY | Który klucz jednoznacznie identyfikuje każdy wiersz tabeli | 1 | 0 | 81
+2 | WIELOKROTNY | Które instrukcje należą do języka DML?                   | 2 | 0 | 36
+3 | OTWARTY | Wyjaśnij różnicę między kluczem głównym a kluczem obc | 3 | 2 | 120
+4 | JEDNOKROTNY | Która klauzula służy do grupowania wierszy w zapytaniu SQ | 1 | 1 | 40
+5 | OTWARTY | Podaj przykład podzapytania skorelowanego i wyjaśnij, dlac | 4 | 0 | NULL
 (5 wierszy)
 Transakcja: ROLLBACK.
 
@@ -3512,87 +3512,55 @@ Zakonczono: 8 instrukcji.
 ### D.3. Testy negatywne (16 błędów z oczekiwanymi kodami SQLSTATE)
 
 ```text
-﻿Plik: 03_testy_4b_negatywne.sql | instrukcji: 16
-dotnet.exe : 
-At E:\StudiaLab\BazyDanych projekt\tests\run_all.ps1:27 char:15
-+     $output = & dotnet @argsList 2>&1
-+               ~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-!!! BLAD w instrukcji [1]: CALL SP_DODAJ_PYTANIE('NIE_ISTNIEJE', 'Podstawy', 'DEMO-BLEDNE P1', 'JEDNOKROTNY', 2, 2, 
-'A', 'B', '...
-ERROR [75006] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Przedmiot o podanym 
-kodzie nie istnieje".
+Plik: 03_testy_4b_negatywne.sql | instrukcji: 16
 
-!!! BLAD w instrukcji [2]: CALL SP_DODAJ_PYTANIE('BD1', 'Podstawy', 'DEMO-BLEDNE P2', 'ABC', 2, 2, 'A', 'B', 'C', 'D', 
-'A', CAS...
-ERROR [75002] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Nieznany typ 
-pytania".
+!!! BLAD w instrukcji [1]: CALL SP_DODAJ_PYTANIE('NIE_ISTNIEJE', 'Podstawy', 'DEMO-BLEDNE P1', 'JEDNOKROTNY', 2, 2, 'A', 'B', '...
+ERROR [75006] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Przedmiot o podanym kodzie nie istnieje".
 
-!!! BLAD w instrukcji [3]: CALL SP_DODAJ_PYTANIE('BD1', 'Podstawy', 'DEMO-BLEDNE P3', 'JEDNOKROTNY', 2, 2, 'A', 'B', 
-'C', 'D', ...
-ERROR [75008] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Pytanie zamkniete 
-wymaga czterech odpowiedzi i wskazania poprawnej (A-".
+!!! BLAD w instrukcji [2]: CALL SP_DODAJ_PYTANIE('BD1', 'Podstawy', 'DEMO-BLEDNE P2', 'ABC', 2, 2, 'A', 'B', 'C', 'D', 'A', CAS...
+ERROR [75002] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Nieznany typ pytania".
+
+!!! BLAD w instrukcji [3]: CALL SP_DODAJ_PYTANIE('BD1', 'Podstawy', 'DEMO-BLEDNE P3', 'JEDNOKROTNY', 2, 2, 'A', 'B', 'C', 'D', ...
+ERROR [75008] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Pytanie zamkniete wymaga czterech odpowiedzi i wskazania poprawnej (A-".
 
 !!! BLAD w instrukcji [4]: CALL SP_ZAKONCZ_PODEJSCIE(9999)
-ERROR [75021] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Podejscie o podanym 
-identyfikatorze nie istnieje".
+ERROR [75021] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Podejscie o podanym identyfikatorze nie istnieje".
 
 !!! BLAD w instrukcji [5]: CALL SP_ZAKONCZ_PODEJSCIE(1)
-ERROR [75022] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Podejscie jest juz 
-zakonczone".
+ERROR [75022] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Podejscie jest juz zakonczone".
 
 !!! BLAD w instrukcji [6]: CALL SP_ZAKONCZ_PODEJSCIE(16)
-ERROR [75023] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Zakonczyc mozna 
-tylko podejscie o statusie ROZPOCZETE".
+ERROR [75023] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Zakonczyc mozna tylko podejscie o statusie ROZPOCZETE".
 
 !!! BLAD w instrukcji [7]: UPDATE PYTANIE_W_TESCIE SET czas_na_pytanie_s = 400 WHERE id_testu = 1 AND id_pytania = 1
-ERROR [75102] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Nie mozna dodawac 
-ani zmieniac pytan w opublikowanym tescie".
+ERROR [75102] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Nie mozna dodawac ani zmieniac pytan w opublikowanym tescie".
 
 !!! BLAD w instrukcji [8]: UPDATE PYTANIE_W_TESCIE SET czas_na_pytanie_s = 9999 WHERE id_testu = 15 AND id_pytania = 43
-ERROR [75103] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Czas na pytanie 
-przekracza czas trwania calego testu".
+ERROR [75103] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Czas na pytanie przekracza czas trwania calego testu".
 
 !!! BLAD w instrukcji [9]: UPDATE PYTANIE_W_TESCIE SET czas_na_pytanie_s = 1500 WHERE id_testu = 15 AND id_pytania = 43
-ERROR [75104] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Suma czasow pytan 
-przekracza czas trwania testu".
+ERROR [75104] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Suma czasow pytan przekracza czas trwania testu".
 
-!!! BLAD w instrukcji [10]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
-punkty_uzys...
-ERROR [75202] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Odpowiedzi mozna 
-zapisywac tylko w podejsciu o statusie ROZPOCZETE".
+!!! BLAD w instrukcji [10]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, punkty_uzys...
+ERROR [75202] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Odpowiedzi mozna zapisywac tylko w podejsciu o statusie ROZPOCZETE".
 
-!!! BLAD w instrukcji [11]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
-punkty_uzys...
-ERROR [75205] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Pytanie zamkniete 
-wymaga wskazania odpowiedzi".
+!!! BLAD w instrukcji [11]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, punkty_uzys...
+ERROR [75205] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Pytanie zamkniete wymaga wskazania odpowiedzi".
 
-!!! BLAD w instrukcji [12]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
-punkty_uzys...
-ERROR [75204] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Pytanie otwarte nie 
-moze miec wskazanej odpowiedzi".
+!!! BLAD w instrukcji [12]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, punkty_uzys...
+ERROR [75204] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Pytanie otwarte nie moze miec wskazanej odpowiedzi".
 
-!!! BLAD w instrukcji [13]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
-punkty_uzys...
-ERROR [75207] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Wskazana odpowiedz 
-nie nalezy do tego pytania".
+!!! BLAD w instrukcji [13]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, punkty_uzys...
+ERROR [75207] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Wskazana odpowiedz nie nalezy do tego pytania".
 
-!!! BLAD w instrukcji [14]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
-punkty_uzys...
-ERROR [75208] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Niepoprawna 
-odpowiedz nie moze miec punktow".
+!!! BLAD w instrukcji [14]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, punkty_uzys...
+ERROR [75208] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Niepoprawna odpowiedz nie moze miec punktow".
 
-!!! BLAD w instrukcji [15]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
-punkty_uzys...
-ERROR [75209] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Poprawna odpowiedz 
-musi miec dodatnie punkty".
+!!! BLAD w instrukcji [15]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, punkty_uzys...
+ERROR [75209] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Poprawna odpowiedz musi miec dodatnie punkty".
 
-!!! BLAD w instrukcji [16]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
-punkty_uzys...
-ERROR [75210] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Punkty uzyskane 
-przekraczaja maksymalna punktacje pytania".
+!!! BLAD w instrukcji [16]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, punkty_uzys...
+ERROR [75210] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Punkty uzyskane przekraczaja maksymalna punktacje pytania".
 
 Zakonczono: 16 instrukcji.
 ```
@@ -3600,13 +3568,13 @@ Zakonczono: 16 instrukcji.
 ### D.4. Weryfikacja obiektów po demonstracjach
 
 ```text
-﻿Plik: 04_weryfikacja_4b.sql | instrukcji: 3
+Plik: 04_weryfikacja_4b.sql | instrukcji: 3
 
 --- [1] WYNIK 1: SELECT ROUTINENAME AS procedura, ROUTINETYPE AS typ, CREATE_TIME AS utworzono FROM SYSCAT.ROUTINES W...
 PROCEDURA | TYP | UTWORZONO
 ----------+------+----------
-SP_DODAJ_PYTANIE | P | 2026-12-27 10:20:07
-SP_ZAKONCZ_PODEJSCIE | P | 2026-12-27 10:20:07
+SP_DODAJ_PYTANIE | P | 2026-12-27 11:19:18
+SP_ZAKONCZ_PODEJSCIE | P | 2026-12-27 11:19:18
 (2 wierszy)
 
 --- [2] WYNIK 1: SELECT TRIGNAME AS wyzwalacz, TABNAME AS tabela, TRIGTIME AS moment, TRIGEVENT AS zdarzenie FROM SYS...
@@ -3630,7 +3598,7 @@ Zakonczono: 3 instrukcji.
 ### E.1. Testy repozytoriów aplikacji (24 testy)
 
 ```text
-﻿Testy repozytoriow aplikacji (DB2)
+Testy repozytoriow aplikacji (DB2)
 OK: lista przedmiotow ma 15 pozycji
 OK: wyszukiwanie bez filtrow zwraca 45 pytan
 OK: filtr przedmiotu BD1 zwraca 3 pytania
@@ -3662,21 +3630,21 @@ ZAKONCZONO TESTOW: 24
 ### E.2. Generowanie raportów przykładowych (8 PDF)
 
 ```text
-﻿OK  01_katalog_BD1_wszystkie.pdf  (317433 B)
-OK  01_katalog_BD1_otwarte.pdf  (246097 B)
-OK  02_kategorie_BD1_poziom1.pdf  (340333 B)
-OK  02_kategorie_AI_poziom3.pdf  (269300 B)
-OK  03_wyniki_SQL-01_wszystkie_grupy.pdf  (397918 B)
-OK  03_wyniki_SQL-01_INF-4A.pdf  (324363 B)
-OK  04_karta_SQL-01_wszystkie.pdf  (578320 B)
-OK  04_karta_BD1-KOL1_otwarte.pdf  (411321 B)
+OK  01_katalog_BD1_wszystkie.pdf  (317481 B)
+OK  01_katalog_BD1_otwarte.pdf  (245970 B)
+OK  02_kategorie_BD1_poziom1.pdf  (340209 B)
+OK  02_kategorie_AI_poziom3.pdf  (269080 B)
+OK  03_wyniki_SQL-01_wszystkie_grupy.pdf  (397773 B)
+OK  03_wyniki_SQL-01_INF-4A.pdf  (324254 B)
+OK  04_karta_SQL-01_wszystkie.pdf  (578753 B)
+OK  04_karta_BD1-KOL1_otwarte.pdf  (411473 B)
 Wygenerowano 8/8 raportow w katalogu: E:\StudiaLab\BazyDanych projekt\raporty\przyklady
 ```
 
 ### E.3. Weryfikacja liczby wierszy i reguł danych
 
 ```text
-﻿Plik: 02_weryfikacja_danych.sql | instrukcji: 2
+Plik: 02_weryfikacja_danych.sql | instrukcji: 2
 
 --- [1] WYNIK 1: SELECT 'UZYTKOWNIK' AS tabela, COUNT(*) AS liczba_wierszy FROM UZYTKOWNIK UNION ALL SELECT 'NAUCZYCI...
 TABELA | LICZBA_WIERSZY
@@ -3714,7 +3682,7 @@ Zakonczono: 2 instrukcji.
 ### E.4. Weryfikacja schematu
 
 ```text
-﻿Plik: 01_weryfikacja_schematu.sql | instrukcji: 5
+Plik: 01_weryfikacja_schematu.sql | instrukcji: 5
 
 --- [1] WYNIK 1: SELECT COUNT(*) AS liczba_tabel FROM SYSCAT.TABLES WHERE TABSCHEMA = CURRENT SCHEMA AND TYPE = 'T'
 LICZBA_TABEL

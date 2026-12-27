@@ -1,4 +1,4 @@
-Plik: tmpbfcx4rum.sql | instrukcji: 1
+Plik: tmp973alc4x.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM TAG ORDER BY id_tagu
 ID_TAGU | NAZWA

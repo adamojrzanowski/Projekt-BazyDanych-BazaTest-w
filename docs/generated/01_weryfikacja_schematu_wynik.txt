@@ -1,4 +1,4 @@
-﻿Plik: 01_weryfikacja_schematu.sql | instrukcji: 5
+Plik: 01_weryfikacja_schematu.sql | instrukcji: 5
 
 --- [1] WYNIK 1: SELECT COUNT(*) AS liczba_tabel FROM SYSCAT.TABLES WHERE TABSCHEMA = CURRENT SCHEMA AND TYPE = 'T'
 LICZBA_TABEL

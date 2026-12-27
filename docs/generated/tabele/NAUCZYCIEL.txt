@@ -1,4 +1,4 @@
-Plik: tmpj5w1mk6j.sql | instrukcji: 1
+Plik: tmp4uhm56ey.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM NAUCZYCIEL ORDER BY id_uzytkownika
 ID_UZYTKOWNIKA | TYTUL | SPECJALIZACJA

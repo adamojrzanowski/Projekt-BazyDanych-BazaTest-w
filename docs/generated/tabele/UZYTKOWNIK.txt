@@ -1,4 +1,4 @@
-Plik: tmpuyofv4nm.sql | instrukcji: 1
+Plik: tmp6oq7hvql.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM UZYTKOWNIK ORDER BY id_uzytkownika
 ID_UZYTKOWNIKA | LOGIN | HASLO_HASH | EMAIL | DATA_REJESTRACJI | CZY_AKTYWNY

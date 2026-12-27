@@ -1,4 +1,4 @@
-﻿Plik: 08_demo_4b.sql | instrukcji: 8
+Plik: 08_demo_4b.sql | instrukcji: 8
 
 --- [1] WYNIK 1: CALL SP_DODAJ_PYTANIE( 'BD1', 'Podstawy', 'DEMO-PROC: Ktory element jest kluczem glownym?', 'JEDNOKR...
 ID_PYTANIA | KOD_PRZEDMIOTU | KATEGORIA | TYP | POZIOM_TRUDNOSCI | PUNKTACJA | LICZBA_ODPOWIEDZI | POPRAWNE_ODPOWIEDZI | LICZBA_TAGOW
@@ -53,11 +53,11 @@ ID_PODEJSCIA | STUDENT | TEST | STATUS | LICZBA_ODPOWIEDZI | SUMA_PUNKTOW | MAKS
 --- [8] WYNIK 2: CALL SP_ZAKONCZ_PODEJSCIE(12)
 KOLEJNOSC | TYP | FRAGMENT_PYTANIA | PUNKTY_MAX | PUNKTY_UZYSKANE | CZAS_ODPOWIEDZI_S
 ----------+------+------------------+------------+-----------------+------------------
-1 | JEDNOKROTNY | Kt├│ry klucz jednoznacznie identyfikuje ka┼╝dy wiersz tabeli | 1 | 0 | 81
-2 | WIELOKROTNY | Kt├│re instrukcje nale┼╝─à do j─Özyka DML?                   | 2 | 0 | 36
-3 | OTWARTY | Wyja┼ønij r├│┼╝nic─Ö mi─Ödzy kluczem g┼é├│wnym a kluczem obc | 3 | 2 | 120
-4 | JEDNOKROTNY | Kt├│ra klauzula s┼éu┼╝y do grupowania wierszy w zapytaniu SQ | 1 | 1 | 40
-5 | OTWARTY | Podaj przyk┼éad podzapytania skorelowanego i wyja┼ønij, dlac | 4 | 0 | NULL
+1 | JEDNOKROTNY | Który klucz jednoznacznie identyfikuje każdy wiersz tabeli | 1 | 0 | 81
+2 | WIELOKROTNY | Które instrukcje należą do języka DML?                   | 2 | 0 | 36
+3 | OTWARTY | Wyjaśnij różnicę między kluczem głównym a kluczem obc | 3 | 2 | 120
+4 | JEDNOKROTNY | Która klauzula służy do grupowania wierszy w zapytaniu SQ | 1 | 1 | 40
+5 | OTWARTY | Podaj przykład podzapytania skorelowanego i wyjaśnij, dlac | 4 | 0 | NULL
 (5 wierszy)
 Transakcja: ROLLBACK.
 

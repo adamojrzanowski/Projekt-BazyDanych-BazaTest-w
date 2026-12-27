@@ -1,4 +1,4 @@
-Plik: tmpd8xfokaa.sql | instrukcji: 1
+Plik: tmp8xkm93t9.sql | instrukcji: 1
 
 --- [1] WYNIK 1: SELECT * FROM STUDENT ORDER BY id_uzytkownika
 ID_UZYTKOWNIKA | ID_GRUPY | NR_ALBUMU | ROK_STUDIOW
