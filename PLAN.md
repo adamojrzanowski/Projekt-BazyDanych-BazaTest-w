@@ -223,8 +223,8 @@ Każdy raport ma co najmniej 2 kryteria ustawiane w aplikacji:
 
 | Etap | Status | Commit | Data |
 |---|---|---|---|
-| 0 | w toku | — | 2026-12-27 |
-| 1 | oczekuje | — | — |
+| 0 | ukończony (`start`) | 4a96f81 | 2026-12-27 |
+| 1 | ukończony (`etap-1`) | — | 2026-12-27 |
 | 2 | oczekuje | — | — |
 | 3 | oczekuje | — | — |
 | 4a | oczekuje | — | — |
