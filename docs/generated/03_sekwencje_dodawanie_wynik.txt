@@ -10,7 +10,7 @@
 --- [8] WYNIK 1: SELECT p.id_pytania, p.kod_przedmiotu, p.typ, p.punktacja, (SELECT COUNT(*) FROM ODPOWIEDZ o WHERE o...
 ID_PYTANIA | KOD_PRZEDMIOTU | TYP | PUNKTACJA | LICZBA_ODPOWIEDZI | TAGI
 -----------+----------------+------+-----------+-------------------+-----
-66 | BD1 | JEDNOKROTNY | 2 | 4 | demo-sekwencje, zlaczenia
+46 | BD1 | JEDNOKROTNY | 2 | 4 | demo-sekwencje, zlaczenia
 (1 wierszy)
 [9] OK (1 wierszy): INSERT INTO TEST (id_nauczyciela, kod, nazwa, czas_trwania_min, czy_opublikowany) SELECT id_uzytkown...
 [10] OK (4 wierszy): INSERT INTO PYTANIE_W_TESCIE (id_testu, id_pytania, kolejnosc, punkty, czas_na_pytanie_s) SELECT t.i...
@@ -26,7 +26,7 @@ DEMO-T01 | DEMO-A2: Test demonstracyjny | nauczyciel01 | 30 | 0 | 4 | 8
 --- [14] WYNIK 1: SELECT u.id_uzytkownika, u.login, u.email, n.tytul, n.specjalizacja FROM UZYTKOWNIK u JOIN NAUCZYCIE...
 ID_UZYTKOWNIKA | LOGIN | EMAIL | TYTUL | SPECJALIZACJA
 ---------------+-------+-------+-------+--------------
-56 | demo_nauczyciel | demo_nauczyciel@uczelnia.pl | mgr | Specjalizacja demonstracyjna
+36 | demo_nauczyciel | demo_nauczyciel@uczelnia.pl | mgr | Specjalizacja demonstracyjna
 (1 wierszy)
 [15] OK (1 wierszy): INSERT INTO UZYTKOWNIK (login, haslo_hash, email, data_rejestracji, czy_aktywny) VALUES ('demo_stude...
 [16] OK (1 wierszy): INSERT INTO STUDENT (id_uzytkownika, id_grupy, nr_albumu, rok_studiow) SELECT u.id_uzytkownika, g.id...
@@ -43,7 +43,7 @@ demo_student | DEMO-ALB-01 | INF-2A | 2026/2027 | 2
 --- [21] WYNIK 1: SELECT p.id_podejscia, u.login AS student, t.kod AS test, p.status, COUNT(o.id_odp_studenta) AS zapi...
 ID_PODEJSCIA | STUDENT | TEST | STATUS | ZAPISANE_ODPOWIEDZI | SUMA_PUNKTOW
 -------------+---------+------+--------+---------------------+-------------
-61 | student01 | SQL-01 | ROZPOCZETE | 2 | 1
+41 | student01 | SQL-01 | ROZPOCZETE | 2 | 1
 (1 wierszy)
 Transakcja: ROLLBACK.
 

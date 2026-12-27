@@ -56,18 +56,20 @@ WHERE kod = 'HUR-KOL';
 
 -- ----------------------------------------------------------------------------
 -- B3. Zamiana kolejnosci dwoch pytan w tescie i korekta punktacji
--- Logika: aby obejsc ograniczenie UNIQUE(id_testu, kolejnosc), pierwsze
--- pytanie dostaje tymczasowa kolejnosc 99, drugie przejmuje 1, a pierwsze 2.
+-- Logika: modyfikacja dotyczy nieopublikowanego testu 15 (PRJ-KOL), wiec nie
+-- narusza wyzwalacza TRG_PWT_WALIDACJA. Aby obejsc ograniczenie
+-- UNIQUE(id_testu, kolejnosc), pierwsze pytanie dostaje tymczasowa kolejnosc 99,
+-- drugie przejmuje 1, a pierwsze 2. Korekcie ulega tez punktacja obu pytan.
 -- Tabele: PYTANIE_W_TESCIE
 -- ----------------------------------------------------------------------------
-UPDATE PYTANIE_W_TESCIE SET kolejnosc = 99 WHERE id_testu = 1 AND id_pytania = 1;
-UPDATE PYTANIE_W_TESCIE SET kolejnosc = 1, punkty = 2 WHERE id_testu = 1 AND id_pytania = 2;
-UPDATE PYTANIE_W_TESCIE SET kolejnosc = 2, punkty = 1 WHERE id_testu = 1 AND id_pytania = 1;
+UPDATE PYTANIE_W_TESCIE SET kolejnosc = 99 WHERE id_testu = 15 AND id_pytania = 43;
+UPDATE PYTANIE_W_TESCIE SET kolejnosc = 1, punkty = 3 WHERE id_testu = 15 AND id_pytania = 44;
+UPDATE PYTANIE_W_TESCIE SET kolejnosc = 2, punkty = 2 WHERE id_testu = 15 AND id_pytania = 43;
 
 SELECT w.kolejnosc, w.id_pytania, w.punkty, SUBSTR(p.tresc, 1, 50) AS fragment_tresci
 FROM PYTANIE_W_TESCIE w
 JOIN PYTANIE p ON p.id_pytania = w.id_pytania
-WHERE w.id_testu = 1
+WHERE w.id_testu = 15
 ORDER BY w.kolejnosc;
 
 -- ----------------------------------------------------------------------------

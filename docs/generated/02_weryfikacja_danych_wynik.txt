@@ -1,0 +1,33 @@
+﻿Plik: 02_weryfikacja_danych.sql | instrukcji: 2
+
+--- [1] WYNIK 1: SELECT 'UZYTKOWNIK' AS tabela, COUNT(*) AS liczba_wierszy FROM UZYTKOWNIK UNION ALL SELECT 'NAUCZYCI...
+TABELA | LICZBA_WIERSZY
+-------+---------------
+GRUPA | 15
+KATEGORIA | 35
+NAUCZYCIEL | 15
+ODPOWIEDZ | 120
+ODPOWIEDZ_STUDENTA | 180
+PODEJSCIE | 40
+PRZEDMIOT | 15
+PYTANIE | 45
+PYTANIE_TAG | 57
+PYTANIE_W_TESCIE | 90
+STUDENT | 20
+TAG | 30
+TEST | 18
+UZYTKOWNIK | 35
+(14 wierszy)
+
+--- [2] WYNIK 1: SELECT 'pytania_zamkniete_bez_odpowiedzi' AS kontrola, COUNT(*) AS liczba FROM PYTANIE p WHERE p.typ...
+KONTROLA | LICZBA
+---------+-------
+pytania_zamkniete_bez_odpowiedzi | 0
+pytania_otwarte_z_odpowiedziami | 0
+testy_bez_pytan | 0
+grupy_bez_studentow | 0
+niepublikowane_testy_z_podejsciami | 0
+wyniki_niezgodne_z_odpowiedziami | 0
+(6 wierszy)
+
+Zakonczono: 2 instrukcji.

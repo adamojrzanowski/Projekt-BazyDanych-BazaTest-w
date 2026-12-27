@@ -14,8 +14,10 @@
 -- Reguly:
 --   1) test musi istniec,
 --   2) nie wolno dodawac ani zmieniac pytan w opublikowanym tescie,
---   3) czas_na_pytanie_s nie moze przekraczac calego czasu testu.
--- Konstrukcje: IF, SELECT INTO, obsluga wyjatku NOT FOUND, wlasne wyjatki SIGNAL.
+--   3) czas_na_pytanie_s nie moze przekraczac calego czasu testu,
+--   4) suma czasow pytan w tescie nie moze przekraczac czasu trwania testu.
+-- Konstrukcje: petla FOR po wyniku zapytania (pozostale pytania testu), IF,
+-- SELECT INTO, obsluga wyjatku NOT FOUND, wlasne wyjatki SIGNAL.
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE TRIGGER TRG_PWT_WALIDACJA
 BEFORE INSERT OR UPDATE ON PYTANIE_W_TESCIE
@@ -24,6 +26,7 @@ FOR EACH ROW
 BEGIN
     DECLARE v_publikowany SMALLINT DEFAULT 0;
     DECLARE v_czas_min    SMALLINT DEFAULT 0;
+    DECLARE v_suma_czasu  INTEGER DEFAULT 0;
     DECLARE v_brak        SMALLINT DEFAULT 0;
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_brak = 1;
 
@@ -42,6 +45,23 @@ BEGIN
 
     IF N.czas_na_pytanie_s IS NOT NULL AND N.czas_na_pytanie_s > v_czas_min * 60 THEN
         SIGNAL SQLSTATE '75103' SET MESSAGE_TEXT = 'Czas na pytanie przekracza czas trwania calego testu';
+    END IF;
+
+    IF N.czas_na_pytanie_s IS NOT NULL THEN
+        -- Petla FOR: suma czasow pozostalych pytan w tym tescie
+        FOR v_istn AS
+            SELECT w.czas_na_pytanie_s
+            FROM PYTANIE_W_TESCIE w
+            WHERE w.id_testu = N.id_testu AND w.id_pytania <> N.id_pytania
+        DO
+            IF v_istn.czas_na_pytanie_s IS NOT NULL THEN
+                SET v_suma_czasu = v_suma_czasu + v_istn.czas_na_pytanie_s;
+            END IF;
+        END FOR;
+
+        IF v_suma_czasu + N.czas_na_pytanie_s > v_czas_min * 60 THEN
+            SIGNAL SQLSTATE '75104' SET MESSAGE_TEXT = 'Suma czasow pytan przekracza czas trwania testu';
+        END IF;
     END IF;
 END@
 

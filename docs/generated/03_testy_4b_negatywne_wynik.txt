@@ -1,8 +1,8 @@
-﻿Plik: 03_testy_4b_negatywne.sql | instrukcji: 15
-dotnet : 
-At line:1 char:350
-+ ... _wynik.txt; dotnet run --project tools\SqlRunner\SqlRunner.csproj -c  ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+﻿Plik: 03_testy_4b_negatywne.sql | instrukcji: 16
+dotnet.exe : 
+At E:\StudiaLab\BazyDanych projekt\tests\run_all.ps1:27 char:15
++     $output = & dotnet @argsList 2>&1
++               ~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
@@ -41,39 +41,43 @@ ani zmieniac pytan w opublikowanym tescie".
 ERROR [75103] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Czas na pytanie 
 przekracza czas trwania calego testu".
 
-!!! BLAD w instrukcji [9]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
+!!! BLAD w instrukcji [9]: UPDATE PYTANIE_W_TESCIE SET czas_na_pytanie_s = 1500 WHERE id_testu = 15 AND id_pytania = 43
+ERROR [75104] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Suma czasow pytan 
+przekracza czas trwania testu".
+
+!!! BLAD w instrukcji [10]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
 punkty_uzys...
 ERROR [75202] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Odpowiedzi mozna 
 zapisywac tylko w podejsciu o statusie ROZPOCZETE".
 
-!!! BLAD w instrukcji [10]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
+!!! BLAD w instrukcji [11]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
 punkty_uzys...
 ERROR [75205] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Pytanie zamkniete 
 wymaga wskazania odpowiedzi".
 
-!!! BLAD w instrukcji [11]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
+!!! BLAD w instrukcji [12]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
 punkty_uzys...
 ERROR [75204] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Pytanie otwarte nie 
 moze miec wskazanej odpowiedzi".
 
-!!! BLAD w instrukcji [12]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
+!!! BLAD w instrukcji [13]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
 punkty_uzys...
 ERROR [75207] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Wskazana odpowiedz 
 nie nalezy do tego pytania".
 
-!!! BLAD w instrukcji [13]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
+!!! BLAD w instrukcji [14]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
 punkty_uzys...
 ERROR [75208] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Niepoprawna 
 odpowiedz nie moze miec punktow".
 
-!!! BLAD w instrukcji [14]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
+!!! BLAD w instrukcji [15]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
 punkty_uzys...
 ERROR [75209] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Poprawna odpowiedz 
 musi miec dodatnie punkty".
 
-!!! BLAD w instrukcji [15]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
+!!! BLAD w instrukcji [16]: INSERT INTO ODPOWIEDZ_STUDENTA (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, 
 punkty_uzys...
 ERROR [75210] [IBM][DB2/NT64] SQL0438N  Application raised error or warning with diagnostic text: "Punkty uzyskane 
 przekraczaja maksymalna punktacje pytania".
 
-Zakonczono: 15 instrukcji.
+Zakonczono: 16 instrukcji.

@@ -3,7 +3,7 @@
 --- [1] WYNIK 1: CALL SP_DODAJ_PYTANIE( 'BD1', 'Podstawy', 'DEMO-PROC: Ktory element jest kluczem glownym?', 'JEDNOKR...
 ID_PYTANIA | KOD_PRZEDMIOTU | KATEGORIA | TYP | POZIOM_TRUDNOSCI | PUNKTACJA | LICZBA_ODPOWIEDZI | POPRAWNE_ODPOWIEDZI | LICZBA_TAGOW
 -----------+----------------+-----------+------+------------------+-----------+-------------------+---------------------+-------------
-146 | BD1 | Podstawy | JEDNOKROTNY | 2 | 2 | 4 | 1 | 2
+66 | BD1 | Podstawy | JEDNOKROTNY | 2 | 2 | 4 | 1 | 2
 (1 wierszy)
 
 --- [1] WYNIK 2: CALL SP_DODAJ_PYTANIE( 'BD1', 'Podstawy', 'DEMO-PROC: Ktory element jest kluczem glownym?', 'JEDNOKR...
@@ -18,7 +18,7 @@ KOLEJNOSC | TRESC | CZY_POPRAWNA
 --- [2] WYNIK 1: CALL SP_DODAJ_PYTANIE( 'BD2', 'Zadania praktyczne', 'DEMO-PROC-OPEN: Opisz roznice miedzy INNER JOIN...
 ID_PYTANIA | KOD_PRZEDMIOTU | KATEGORIA | TYP | POZIOM_TRUDNOSCI | PUNKTACJA | LICZBA_ODPOWIEDZI | POPRAWNE_ODPOWIEDZI | LICZBA_TAGOW
 -----------+----------------+-----------+------+------------------+-----------+-------------------+---------------------+-------------
-147 | BD2 | Zadania praktyczne | OTWARTY | 3 | 4 | 0 | 0 | 1
+67 | BD2 | Zadania praktyczne | OTWARTY | 3 | 4 | 0 | 0 | 1
 (1 wierszy)
 
 --- [2] WYNIK 2: CALL SP_DODAJ_PYTANIE( 'BD2', 'Zadania praktyczne', 'DEMO-PROC-OPEN: Opisz roznice miedzy INNER JOIN...
@@ -33,8 +33,8 @@ ID_ODP_STUDENTA | ID_PYTANIA | ID_ODPOWIEDZI | CZY_ZAZNACZONA | PUNKTY_UZYSKANE 
 ----------------+------------+---------------+----------------+-----------------+-------------------+-----
 56 | 1 | 4 | 1 | 0 | 81 | JEDNOKROTNY
 57 | 2 | 8 | 1 | 0 | 36 | WIELOKROTNY
-262 | 3 | NULL | 0 | 2 | 120 | OTWARTY
-261 | 4 | 9 | 1 | 1 | 40 | JEDNOKROTNY
+202 | 3 | NULL | 0 | 2 | 120 | OTWARTY
+201 | 4 | 9 | 1 | 1 | 40 | JEDNOKROTNY
 (4 wierszy)
 [6] OK (1 wierszy): UPDATE PYTANIE_W_TESCIE SET czas_na_pytanie_s = 333 WHERE id_testu = 15 AND id_pytania = 43
 

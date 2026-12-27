@@ -37,6 +37,11 @@ UPDATE PYTANIE_W_TESCIE
 SET czas_na_pytanie_s = 9999
 WHERE id_testu = 15 AND id_pytania = 43;
 
+-- T2b. TRG_PWT_WALIDACJA: suma czasow pytan przekracza czas testu 15 -> SQLSTATE 75104
+UPDATE PYTANIE_W_TESCIE
+SET czas_na_pytanie_s = 1500
+WHERE id_testu = 15 AND id_pytania = 43;
+
 -- T3. TRG_ODPOWIEDZ_STUDENTA_WALIDACJA: odpowiedz do zakonczonego podejscia 1 -> SQLSTATE 75202
 INSERT INTO ODPOWIEDZ_STUDENTA
     (id_podejscia, id_pytania, id_odpowiedzi, czy_zaznaczona, punkty_uzyskane, czas_odpowiedzi_s)

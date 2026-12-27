@@ -1,0 +1,27 @@
+﻿Testy repozytoriow aplikacji (DB2)
+OK: lista przedmiotow ma 15 pozycji
+OK: wyszukiwanie bez filtrow zwraca 45 pytan
+OK: filtr przedmiotu BD1 zwraca 3 pytania
+OK: wyszukiwanie LIKE po tresci dziala
+OK: filtr typu OTWARTY zwraca 15 pytan bez odpowiedzi
+OK: DodajPytanie zwraca identyfikator nowego pytania
+OK: nowe pytanie widoczne w wyszukiwaniu z 4 odpowiedziami
+OK: nowe pytanie ma zapisane 2 tagi
+OK: edycja pytania i odpowiedzi dziala
+OK: usuniecie nowego pytania dziala
+OK: lista nauczycieli ma 15 pozycji
+OK: lista pytan do wyboru ma 45 pozycji
+OK: wyszukiwanie testow zwraca 18 pozycji
+OK: DodajTest zwraca identyfikator testu
+OK: nowy test jest roboczy i ma 3 pytania
+OK: szczegoly testu zwracaja 3 pytania
+OK: edycja testu dziala
+OK: publikacja testu dziala
+OK: edycja opublikowanego testu jest zablokowana
+OK: cofniecie publikacji testu bez podejsc dziala
+OK: usuniecie testu bez podejsc dziala
+OK: nie mozna usunac pytania z odpowiedziami studentow (ID 1)
+OK: pytanie 1 nadal istnieje po nieudanej probie usuniecia
+OK: nie mozna usunac testu z podejsciami (ID 1)
+
+ZAKONCZONO TESTOW: 24
