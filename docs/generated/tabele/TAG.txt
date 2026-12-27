@@ -1,0 +1,38 @@
+Plik: tmpbfcx4rum.sql | instrukcji: 1
+
+--- [1] WYNIK 1: SELECT * FROM TAG ORDER BY id_tagu
+ID_TAGU | NAZWA
+--------+------
+1 | sql
+2 | select
+3 | zlaczenia
+4 | grupowanie
+5 | podzapytania
+6 | transakcje
+7 | indeksy
+8 | normalizacja
+9 | model-er
+10 | klucze
+11 | db2
+12 | null
+13 | widoki
+14 | procedury
+15 | wyzwalacze
+16 | oop
+17 | algorytmy
+18 | struktury-danych
+19 | sieci
+20 | systemy-operacyjne
+21 | matematyka
+22 | web
+23 | bezpieczenstwo
+24 | sztuczna-inteligencja
+25 | testowanie
+26 | projektowanie
+27 | hurtownie-danych
+28 | etl
+29 | programowanie
+30 | relacje
+(30 wierszy)
+
+Zakonczono: 1 instrukcji.

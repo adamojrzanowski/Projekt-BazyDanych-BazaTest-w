@@ -232,5 +232,5 @@ Każdy raport ma co najmniej 2 kryteria ustawiane w aplikacji:
 | 5a | ukończony (`etap-5a`) | — | 2026-12-27 |
 | 5b | ukończony (`etap-5b`) | — | 2026-12-27 |
 | 6 | ukończony (`testy`) | — | 2026-12-27 |
-| 7 | oczekuje | — | — |
+| 7 | ukończony (`etap-6`) | — | 2026-12-27 |
 | 8 | oczekuje | — | — |
